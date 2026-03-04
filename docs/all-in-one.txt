@@ -1,0 +1,2473 @@
+
+
+1.PRD-full.md
+2.schema-full.sql
+3.modules.md
+4.system-architecture.md
+5.Core Tables + Architecture Extras- the 15 tables.txt
+
+...
+1.PRD-full.md
+"
+Product Requirements Document (PRD)
+Student and Course Management System (SCMS)
+
+Version: 2.03
+Date: December 17, 2026
+Status: For Development
+Contents
+Product Requirements Document (PRD)	1
+Student and Course Management System (SCMS)	1
+1. Executive Summary	3
+1.1 Product Vision	4
+1.2 Problem Statement	4
+1.3 Solution Overview & Value Proposition	4
+2. Product Overview	5
+2.1 Product Description	5
+2.2 Goals & Business Objectives	5
+2.2.1 Primary Goals	5
+2.2.2 Business Objectives	5
+2.3 Success Criteria & Key Outcomes	6
+3. Scope Definition	6
+3.1 In-Scope Features & Functionalities	7
+4. Stakeholders & Target User Personas	8
+4.1 Administrator	8
+4.2 Instructor	9
+4.3 Student	10
+5. Functional Requirements (By Module)	11
+5.1 Authentication & Authorization Module	11
+5.1.1 User Registration & Login	11
+5.1.2 Role-Based Access Control (RBAC) Matrix	12
+5.2 Core User Management Module	14
+5.2.1 User Profile Management (CRUD)	14
+5.2.2 Role Assignment & Permissions	14
+5.3 Course Management Module	15
+5.3.1 Course Lifecycle (Create, Read, Update, Delete)	15
+5.3.2 Course Catalog, Search, and Filtering	15
+5.3.3 Syllabus & Content Management	15
+5.4 Enrollment Management Module	16
+5.4.1 Enrollment/Withdrawal Workflow	16
+6.4.2 Prerequisite Validation & Waitlist Management	16
+5.5 Assignment & Grade Management Module	16
+5.6 Review & Feedback System Module	17
+5.7 Dashboard, Reporting & Analytics Module	18
+6. Non-Functional Requirements (NFRs)	19
+6.1 Performance Requirements	19
+6.1.1 Page Load & API Response Time Standards	19
+6.1.2 Concurrent User Support & Scalability Targets	20
+6.2 Security Requirements	21
+6.2.1 Authentication	21
+6.2.2 Data Protection	21
+6.2.3 Threat Protection	21
+6.2.4 Compliance Requirements	21
+6.3 Usability & Design Requirements	22
+6.3.1 UI/UX Guidelines	22
+6.3.2 Responsive Design & Breakpoints	22
+6.3.3 Component Library Specifications	23
+6.4 Reliability & Maintainability	24
+6.4.1 System Uptime SLA	24
+6.4.2 Error Handling, Logging, and Monitoring	24
+7. Technical Specifications	25
+7.1 System Architecture Overview	25
+7.2 Technology Stack	26
+7.2.1 Frontend	26
+7.2.2 Backend	27
+7.2.3 Database	28
+7.2.4 DevOps & Tools	29
+7.3 Database Schema (Data Model)	30
+7.3.1 The Entity-Relationships(ER) diagram:	30
+7.3.2 Core Tables	32
+7.3.3 Complete SQL Schema:	37
+
+
+
+
+
+1. Executive Summary
+
+1.1 Product Vision
+To create a comprehensive, secure, and efficient platform for educational institutions to manage students, instructors, courses, and academic operations with role-based access and real-time data management, ultimately becoming a reliable and extensible academic management solution that supports current operational needs while enabling future feature expansion and scalability.
+
+1.2 Problem Statement
+Educational institutions currently face significant challenges including:
+•	Disjointed Information Systems: Fragmented student and course data across multiple platforms
+•	Manual Processes: Time-consuming enrollment and grading workflows requiring manual intervention
+•	Communication Gaps: Inefficient communication between administrators, instructors, and students
+•	Security Concerns: Inadequate protection of sensitive academic data
+•	Lack of Centralization: Absence of unified review and feedback mechanisms
+•	Reporting Limitations: Difficulty generating consolidated reports for data driven decision making
+
+1.3 Solution Overview & Value Proposition
+The SCMS is a full-stack web application that provides:
+•	Centralized Management: Unified platform for all academic entities (students, instructors, courses)
+•	Automated Workflows: Streamlined enrollment, grading, and feedback processes
+•	Secure Access Control: Robust role-based permissions ensuring data security
+•	Realtime Synchronization: Live updates across all system components
+•	Comprehensive Analytics: Advanced reporting tools for all stakeholders
+•	Enhanced Collaboration: Built-in communication and feedback channels
+
+Primary Value:
+•	For Institutions: 40% reduction in administrative workload, 99.9% data accuracy
+•	For Instructors: 50% faster grading process, improved student engagement tracking
+•	For Students: Simplified enrollment, transparent grading, timely feedback
+
+2. Product Overview
+
+2.1 Product Description
+SCMS is a centralized academic administration platform that enables educational institutions to manage users, courses, enrollments, academic performance, and feedback through a single, integrated system. The platform supports three primary user roles (Administrator, Instructor, Student) with role-specific functionality, dashboards, and workflows designed to optimize academic operations and enhance the educational experience.
+
+2.2 Goals & Business Objectives
+2.2.1 Primary Goals
+•	Centralize all student, course, instructor, and enrollment data
+•	Reduce manual administrative workload by 60%
+•	Enable secure, role-based access to academic information
+•	Improve transparency and communication among all users
+•	Ensure data consistency, integrity, and security
+
+2.2.2 Business Objectives
+•	Increase operational efficiency within educational institutions
+•	Support scalability for growing user bases and data volumes
+•	Provide actionable insights through comprehensive analytics
+•	Reduce errors in academic recordkeeping
+•	Enhance user satisfaction across all roles
+
+2.3 Success Criteria & Key Outcomes
+Metric	Target	Measurement Method
+System Uptime	≥ 99.9%	Monitoring dashboards
+User Registration Completion Rate	≥ 90%	Analytics tracking
+Course Enrollment Success Rate	≥ 95%	System logs
+Average Grade Submission Time	≤ 48 hours	Time tracking
+User Satisfaction Score	≥ 4/5	Quarterly surveys
+Page Load Time	≤ 3 seconds	Performance monitoring
+API Response Time (95th percentile)	≤ 500ms	API monitoring
+Concurrent User Support	10,000 users	Load testing results
+Data Accuracy Rate	99.9%	Audit reports
+Reduction in Manual Processes	60%	Time-motion studies
+
+3. Scope Definition
+
+3.1 In-Scope Features & Functionalities
+Core System:
+•	User authentication and authorization (email/password, JWT)
+•	Role-based access control (Admin, Instructor, Student)
+•	User profile management with role-specific views
+
+Academic Management:
+•	Course creation, management, and categorization
+•	Student registration, onboarding, and record management
+•	Instructor assignment and workload management
+•	Enrollment system with waitlist and prerequisite validation
+
+Academic Operations:
+•	Assignment creation, submission, and tracking
+•	Grade management with weighted calculations
+•	Course reviews and rating system (5 stars)
+Reporting & Analytics:
+•	Role-specific dashboards
+•	Administrative reports (enrollment stats, course popularity, instructor performance)
+•	Student success analytics and progress tracking
+
+Technical Infrastructure:
+•	RESTful API with comprehensive endpoints
+•	Responsive web-based user interface
+•	MySQL database with optimized schema
+•	Spring Boot backend with React frontend
+4. Stakeholders & Target User Personas
+
+4.1 Administrator
+Demographics:
+•	Age:25
+•	Technical Proficiency: Intermediate to Advanced
+•	Primary Device: Desktop computer
+•	Frequency of Use: Daily
+
+Goals:
+•	Ensure system stability and security
+•	Manage user accounts and permissions
+•	Generate institutional reports
+•	Monitor system usage and performance
+•	Maintain data integrity and compliance
+
+Needs:
+•	Full system control and configuration options
+•	Comprehensive audit trails and activity logs
+•	Bulk user management capabilities
+•	Customizable reporting tools
+•	System health monitoring dashboards
+
+Pain Points:
+•	Manual user account creation and management
+•	Lack of consolidated reports requiring data compilation from multiple sources
+•	Difficulty tracking system usage patterns
+•	Time-consuming data export processes
+•	 Limited oversight of instructor-student interactions
+
+Key Tasks:
+•	Create and deactivate user accounts
+•	Assign and modify user roles
+•	Generate enrollment and performance reports
+•	Monitor and moderate course reviews
+•	Configure system settings and parameters
+
+4.2 Instructor
+Demographics:
+•	Age: 25
+•	Technical Proficiency: Basic to Intermediate
+•	Primary Device: Laptop/Desktop, occasional tablet
+•	Frequency of Use: Daily during academic terms
+
+Goals:
+•	Deliver course content effectively
+•	Assess student performance accurately
+•	Provide timely feedback
+•	Manage classroom dynamics
+•	Track student progress
+
+Needs:
+•	Intuitive grade management interface
+•	Efficient assignment creation tools
+•	Student performance analytics
+•	Communication channels with students
+•	Course material organization
+
+Pain Points:
+•	Manual grade calculation and entry
+•	Disorganized student submission management
+•	Difficulty tracking individual student progress
+•	Time-consuming feedback provision
+•	Limited visibility into student engagement
+
+Key Tasks:
+•	Create and manage course assignments
+•	Enter and calculate student grades
+•	Provide assignment feedback
+•	Monitor student enrollment and attendance
+•	Respond to student inquiries and course reviews
+
+4.3 Student
+Demographics:
+•	Age: 18
+•	Technical Proficiency: Intermediate to Advanced
+•	Primary Device: Smartphone (40%), Laptop (60%)
+•	Frequency of Use: Multiple times daily during academic terms
+
+Goals:
+•	Successfully complete academic requirements
+•	Track academic progress
+•	Access course materials efficiently
+•	Receive timely feedback
+•	Plan academic schedule
+
+Needs:
+•	Simple course enrollment process
+•	Transparent grade viewing and calculation
+•	Easy assignment submission
+•	Access to course resources
+•	Communication with instructors
+
+Pain Points:
+•	Complex and confusing enrollment procedures
+•	Delayed grade updates and feedback
+•	Difficulty tracking assignment deadlines
+•	Limited visibility into course requirements
+•	Poor organization of academic materials
+
+Key Tasks:
+•	Browse and search for available courses
+•	Enroll in and withdraw from courses
+•	Submit assignments before deadlines
+•	View grades and academic progress
+•	Submit course reviews and feedback
+
+5. Functional Requirements (By Module)
+
+5.1 Authentication & Authorization Module
+
+5.1.1 User Registration & Login
+•	FRAUTH001: Users shall be able to register using email and password
+•	FRAUTH002: Email verification shall be required for account activation
+•	FRAUTH003: Users shall be able to log in with email and password
+•	FRAUTH004: Login shall support "Remember Me" functionality with 30-day cookie
+•	FRAUTH005: System shall display appropriate error messages for invalid credentials
+
+5.1.2 Role-Based Access Control (RBAC) Matrix
+Permission	Admin	Instructor	Student
+User Management			
+Create Users	✓	✗	✗
+View All Users	✓	Limited*	Limited*
+Edit Any User	✓	✗	✗
+Deactivate Users	✓	✗	✗
+Course Management			
+Create Courses	✓	✓**	✗
+Edit Any Course	✓	✓**	✗
+Delete Courses	✓	✓**	✗
+View All Courses	✓	✓	✓
+Enrollment Management			
+Enroll Students	✓	✗	✓***
+View All Enrollments	✓	Limited†	Limited†
+Modify Enrollments	✓	✗	✓***
+Grade Management			
+Enter Grades	✓	✓‡	✗
+View All Grades	✓	Limited‡	Limited‡
+Modify Grades	✓	✓‡	✗
+Review Management			
+Create Reviews	✗	Limited§	✓¶
+View All Reviews	✓	✓	✓
+Moderate/Delete Reviews	✓	Limited§	✗
+
+*Limited = Can only view own profile or assigned students/instructors
+**Only for courses they instruct
+***Only for own enrollment
+†Only for courses they instruct or enrolled in
+‡Only for courses they instruct or enrolled in
+§Can respond to reviews for their courses
+¶Only for courses they've completed
+
+5.1.3 Session & Password Management
+•	FRAUTH006: Sessions shall automatically expire after 24 hours of inactivity
+•	FRAUTH007: Users shall be able to reset password via email link
+•	FRAUTH008: Password complexity requirements: minimum 8 characters, 1 uppercase, 1 lowercase, 1 number, 1 special character
+•	FRAUTH009: System shall prevent password reuse from last 5 passwords
+•	FRAUTH010: Failed login attempts shall be limited to 10 before temporary lockout (15 minutes)
+
+5.2 Core User Management Module
+
+5.2.1 User Profile Management (CRUD)
+•	FRUSER001: Users shall be able to view and edit their own profile information
+•	FRUSER002: Profile shall include: first name, last name, email, phone, address, profile picture, bio
+•	FRUSER003: Role-specific profile fields:
+•	Students: Major, GPA, Enrollment Date, Expected Graduation
+•	Instructors: Department, Office Location, Hire Date, Office Hours
+•	Admins: Department, Position, Start Date
+•	FRUSER004: Users shall be able to upload profile picture (max 5MB, JPG/PNG)
+•	FRUSER005: Profile changes shall be logged for audit purposes
+
+5.2.2 Role Assignment & Permissions
+•	FRUSER006: Admins shall be able to assign roles during user creation
+•	FRUSER007: Admins shall be able to modify user roles
+•	FRUSER008: System shall prevent removal of last admin account
+•	FRUSER009: Role changes shall trigger permission reevaluation immediately
+•	FRUSER010: Users shall see only role-appropriate interface elements
+
+5.3 Course Management Module
+
+5.3.1 Course Lifecycle (Create, Read, Update, Delete)
+•	FRCOURSE001: Instructors and Admins shall be able to create new courses
+•	FRCOURSE002: Required course fields: Course Code (unique), Title, Description, Credits, Department, Level, Max Capacity
+•	FRCOURSE003: Optional fields: Prerequisites, Schedule, Room, Syllabus, Learning Objectives
+•	FRCOURSE004: Course statuses: Draft, Published, Archived, Cancelled
+•	FRCOURSE005: Only Admins shall be able to permanently delete courses
+•	FRCOURSE006: Course updates shall notify enrolled students if Published
+
+5.3.2 Course Catalog, Search, and Filtering
+•	FRCOURSE007: All users shall be able to browse course catalog
+•	FRCOURSE008: Search functionality shall support: keyword, department, instructor, course code
+•	FRCOURSE009: Filters shall include: Department, Level, Credits, Instructor, Schedule, Availability
+•	FRCOURSE010: Search results shall be paginated (10/25/50 items per page)
+•	FRCOURSE011: Courses shall be sortable by: Title, Course Code, Instructor, Enrollment Count
+
+5.3.3 Syllabus & Content Management
+•	FRCOURSE012: Instructors shall be able to upload syllabus document (PDF/DOCX)
+•	FRCOURSE013: Course materials section shall support: Documents, Links, Videos, Images
+•	FRCOURSE014: Materials shall be organized into folders/categories
+•	FRCOURSE015: Announcement system for course-specific updates
+•	FRCOURSE016: Content access shall be restricted to enrolled students and instructors
+5.4 Enrollment Management Module
+5.4.1 Enrollment/Withdrawal Workflow
+•	FRENROLL001: Students shall be able to enroll in published courses
+•	FRENROLL002: Enrollment shall validate: prerequisites, capacity, time conflicts
+•	FRENROLL003: Enrollment statuses: Pending, Enrolled, Waitlisted, Withdrawn, Completed
+•	FRENROLL004: Students shall be able to withdraw from courses before deadline
+•	FRENROLL005: Withdrawal after deadline shall require Admin approval
+•	FRENROLL006: Automatic enrollment from waitlist when spots become available
+6.4.2 Prerequisite Validation & Waitlist Management
+•	 FRENROLL007: System shall check prerequisite courses completed with minimum grade
+•	 FRENROLL008: Prerequisite overrides shall require Instructor/Admin approval
+•	 FRENROLL009: Waitlist shall maintain position order (first-come, first-served)
+•	 FRENROLL010: Waitlisted students shall be notified when spots become available
+•	 FRENROLL011: Waitlist offer shall expire after 24 hours without response
+5.4.3 Capacity Tracking
+•	 FRENROLL012: Realtime enrollment count display on course listings
+•	 FRENROLL013: Automatic closure of enrollment when capacity reached
+•	 FRENROLL014: Capacity override capability for Admins/Instructors
+•	 FRENROLL015: Enrollment reports showing capacity utilization
+5.5 Assignment & Grade Management Module
+5.5.1 Assignment Creation, Submission, and Tracking
+•	 FRASSIGN001: Instructors shall be able to create assignments with: Title, Description, Due Date, Max Points, Submission Type
+•	 FRASSIGN002: Submission types: Text entry, File upload, URL, No submission
+•	 FRASSIGN003: File upload restrictions: Max 100MB, allowed types: PDF, DOC, DOCX, PPT, ZIP
+•	 FRASSIGN004: Students shall be able to submit assignments before due date
+•	 FRASSIGN005: Late submissions shall be flagged and optionally penalized
+•	 FRASSIGN006: Submission history shall be maintained for audit purposes
+
+5.5.2 Grade Entry, Weighted Calculations, and Analytics
+•	 FRGRADE001: Instructors shall be able to enter grades for assignments
+•	 FRGRADE002: Grade entry shall support: points, percentage, letter grade
+•	 FRGRADE003: Weighted grading categories (e.g., Exams 40%, Homework 30%, Projects 30%)
+•	 FRGRADE004: Automatic final grade calculation based on weights
+•	 FRGRADE005: Grade distribution analytics for instructors
+•	 FRGRADE006: Grade change history tracking
+•	 FRGRADE007: Final grade submission workflow with Admin approval
+
+5.5.3 Feedback & Rubric-Based Grading
+•	 FRFEEDBACK001: Instructors shall be able to provide text feedback on assignments
+•	 FRFEEDBACK002: Rubric-based grading with customizable criteria
+•	 FRFEEDBACK003: Peer review system for selected assignments
+•	 FRFEEDBACK004: Anonymous feedback option for peer reviews
+•	 FRFEEDBACK005: Feedback analytics showing common student challenges
+
+5.6 Review & Feedback System Module
+
+5.6.1 Course Rating & Reviews
+•	 FRREVIEW001: Students shall be able to submit reviews for completed courses
+•	 FRREVIEW002: Review shall include: Rating (15 stars), Comment, Date
+•	 FRREVIEW003: Reviews shall be editable for 7 days after submission
+•	 FRREVIEW004: Average rating calculation and display on course pages
+
+5.7 Dashboard, Reporting & Analytics Module
+
+5.7.1 Role-Specific Personal Dashboards
+Admin Dashboard:
+•	System health metrics
+•	Recent user activity
+•	Enrollment statistics
+•	Pending approvals
+•	System notifications
+
+Instructor Dashboard:
+•	 Assigned courses
+•	 Upcoming assignments to grade
+•	 Student performance overview
+•	 Course review summaries
+•	 Office hour schedule
+
+Student Dashboard:
+•	 Current course enrollment
+•	 Upcoming assignment deadlines
+•	 Recent grades
+•	 Academic progress tracking
+•	 Course recommendations
+
+5.7.2 Administrative Reports
+•	Enrollment Reports: By department, course, instructor, demographic
+•	Performance Reports: Grade distributions, success rates, trends
+•	Instructor Reports: Workload, student evaluations, course ratings
+•	System Usage Reports: Active users, peak times, feature usage
+•	Compliance Reports: FERPA, accessibility, data retention
+
+5.7.3 Notification Center
+•	Notification Types: Assignment deadlines, grade postings, enrollment confirmations, system announcements
+•	Delivery Channels: In-app notifications, email digests
+•	Preferences: User-configurable notification settings
+•	Read Status: Tracking of notification views
+•	Archiving: Automatic archiving after 90 days
+
+6. Non-Functional Requirements (NFRs)
+
+6.1 Performance Requirements
+
+6.1.1 Page Load & API Response Time Standards
+Metric	Target	Measurement Condition
+Initial Page Load	≤ 3 seconds	First content-ful paint, 100MBps connection
+API Response Time (95th percentile)	≤ 500ms	Database under normal load
+Search Queries	≤ 2 seconds	10,000+ course catalog
+Report Generation	≤ 10 seconds	Complex multijoin queries
+Dashboard Load	≤ 2 seconds	With cached data
+File Upload	≤ 30 seconds	100MB file, standard connection
+
+6.1.2 Concurrent User Support & Scalability Targets
+•	Baseline: Support 1,000 concurrent users
+•	Target: Support 10,000 concurrent users
+•	Peak Capacity: Handle 20,000 concurrent users with degraded performance
+•	Data Volume: Support 100,000+ student records
+•	Growth Projection: 20% year-over-year user increase
+
+Scalability Strategy:
+•	Horizontal Scaling: Stateless application servers behind load balancer
+•	Database Scaling: Read replicas for reporting, connection pooling
+•	Caching: Redis cache for frequently accessed data
+•	CDN: Static assets delivered via content delivery network
+•	Pagination: All list views support pagination
+
+6.2 Security Requirements
+
+6.2.1 Authentication
+•	Encryption: Password hashing using bcrypt with work factor 12
+•	JWT Configuration: 256bit HS256 algorithm, 15minute access token, 7day refresh token
+•	Session Management: Secure, HTTP only cookies for web clients
+•	Multifactor Authentication: Optional 2FA using TOTP (Time-based One Time Password)
+
+6.2.2 Data Protection
+•	At Rest: Database encryption using AES256
+•	In Transit: TLS 1.3 for all communications
+•	Input Validation: Server-side validation for all inputs
+•	Output Encoding: Context aware output encoding to prevent XSS
+
+6.2.3 Threat Protection
+•	SQL Injection: Prepared statements, parameterized queries, ORM usage
+•	XSS: Content Security Policy (CSP), input sanitization
+•	CSRF: Synchronizer token pattern for state-changing operations
+•	DDoS: Rate limiting, IP filtering at application layer
+•	Data Leakage: Principle of least privilege, data masking
+
+6.2.4 Compliance Requirements
+•	FERPA: Family Educational Rights and Privacy Act compliance
+•	GDPR: General Data Protection Regulation (for international students)
+•	Accessibility: WCAG 2.1 AA compliance
+•	Audit: Comprehensive logging of all data access and modifications
+
+6.3 Usability & Design Requirements
+
+6.3.1 UI/UX Guidelines
+Design Philosophy:
+•	Clean, academic, and professional aesthetic
+•	Intuitive navigation with minimal learning curve
+•	Consistent interaction patterns across all modules
+•	Accessibility as a core design principle
+
+Color Scheme:
+•	Primary: Blue (#2563eb) Trust, knowledge, stability
+•	Secondary: Green (#10b981) Growth, success, achievement
+•	Accent: Amber (#f59e0b) Attention, warning, action
+•	Neutral Background: Gray (#f3f4f6) Clean, non-distracting
+•	Text: Gray (#1f2937) High contrast for readability
+
+Typography:
+•	Headings: Inter font family, weights 600700
+•	Body Text: System font stack (Segoe UI, Roboto, system-ui)
+•	Code/Monospace: 'SF Mono', Monaco, 'Courier New'
+•	Scale: Modular scale with base 16px, ratio 1.25
+
+6.3.2 Responsive Design & Breakpoints
+Breakpoint	Prefix	Typical Devices
+< 640px	xs	Mobile phones
+≥ 640px	sm	Large phones
+≥ 768px	md	Tablets
+≥ 1024px	lg	Laptops
+≥ 1280px	xl	Desktops
+≥ 1536px	2xl	Large screens
+
+MobileFirst Implementation:
+•	Touch-friendly interface elements (min 44px touch targets)
+•	Simplified navigation for mobile
+•	Progressive enhancement based on screen size
+•	Conditional loading of heavy components
+
+6.3.3 Component Library Specifications
+Core Components:
+•	Forms: Consistent validation, error states, help text
+•	Data Tables: Sorting, filtering, pagination, row selection
+•	Modals: Focus trapping, escape close, backdrop click
+•	Notifications: Toast system with auto-dismiss, manual close
+•	Loading States: Skeleton screens, spinners, progress indicators
+•	Cards: Consistent padding, shadows, hover states
+•	Navigation: Breadcrumbs, sidebars, top bars, tabs
+
+Interaction Guidelines:
+•	Feedback: Immediate visual feedback for all actions
+•	Transitions: Smooth CSS transitions (300ms standard)
+•	Error Handling: Clear, actionable error messages
+•	Confirmation: Destructive actions require confirmation
+•	Undo: Where possible, provide undo functionality
+
+6.4 Reliability & Maintainability
+6.4.1 System Uptime SLA
+•	Target: 99.9% uptime (≤ 8.76 hours downtime per year)
+•	Maintenance Windows: Scheduled during low-usage periods (Weekends, 25 AM)
+•	Monitoring: 24/7 monitoring with alerting for critical issues
+•	Backup: Daily automated backups with 30day retention
+•	Disaster Recovery: RTO (Recovery Time Objective) ≤ 4 hours, RPO (Recovery Point Objective) ≤ 1 hour
+
+6.4.2 Error Handling, Logging, and Monitoring
+Error Handling:
+•	Graceful degradation when services are unavailable
+•	User-friendly error pages with troubleshooting guidance
+•	Retry logic for transient failures
+
+Logging Strategy:
+•	Application Logs: Structured JSON logging with correlation IDs
+•	Audit Logs: All data modifications with user and timestamp
+•	Access Logs: All API requests with response codes and timing
+•	Error Logs: Stack traces, context, and severity levels
+•	Retention: 90 days hot storage, 1-year cold storage
+
+Monitoring & Alerting:
+•	Infrastructure: CPU, memory, disk, network metrics
+•	Application: Request rates, error rates, response times
+•	Business: User registrations, enrollments, assignments submitted
+•	Alerting: PagerDuty/Slack integration for critical issues
+
+7. Technical Specifications
+
+7.1 System Architecture Overview
+
+ 
+Key Architecture Decisions:
+•	Layered Architecture: Presentation → Application → Domain → Infrastructure
+•	Microservices Ready: Modular design allowing future service extraction
+•	API First: All functionality exposed via REST API
+•	Stateless: Session data stored in Redis, not application servers
+•	CQRS Pattern: Separate models for commands and queries where beneficial
+
+7.2 Technology Stack
+
+7.2.1 Frontend
+Component	Technology	Version	Purpose
+Framework	React	18.2+	UI component library
+Language	TypeScript	5.0+	Type-safe JavaScript
+State Management	Redux Toolkit	1.9+	Global state management
+API Communication	Axios	1.4+	HTTP client
+Routing	React Router	6.14+	Client-side routing
+Forms	React Hook Form	7.45+	Form handling and validation
+Server State	React Query	4.29+	API data caching and synchronization
+Styling	Tailwind CSS	3.3+	Utility-first CSS framework
+UI Components	Headless UI	1.7+	Un-styled accessible components
+Icons	Heroicons	2.0+	Icon library
+Charts	Recharts	2.5+	Data visualization
+Date Handling	date-fns	2.30+	Date manipulation
+Build Tool	Vite	4.4+	Fast development and build
+
+7.2.2 Backend
+Component	Technology	Version	Purpose
+Framework	Spring Boot	3.1+	Application framework
+Language	Java	17+	Backend programming language
+Security	Spring Security	6.1+	Authentication and authorization
+JWT	jwt	0.11.5	JSON Web Token implementation
+Persistence	Spring Data JPA	3.1+	Database abstraction
+Database	MySQL Driver	8.0+	Database connectivity
+Validation	Jakarta Validation	3.0+	Input validation
+Documentation	Spring Doc Open API	2.2+	API documentation
+Testing	JUnit 5, Mockito	5.9+	Unit and integration testing
+Build Tool	Maven	3.9+	Dependency management and build
+Logging	Logback	1.4+	Application logging
+
+7.2.3 Database
+Component	Technology	Version	Purpose
+Database	MySQL	8.0+	Primary relational database
+Connection Pool	HikariCP	5.0+	Database connection pooling
+Migration	Flyway	9.0+	Database migration management
+Caching	Redis	7.0+	Session and data caching
+ORM	Hibernate	6.2+	Object-relational mapping
+
+7.2.4 DevOps & Tools
+Category	Tools	Purpose
+Version Control	Git, GitHub	Source code management
+Containerization	Docker, Docker Compose	Environment consistency
+CI/CD	GitHub Actions	Automated testing and deployment
+API Testing	Postman, Insomnia	API development and testing
+Monitoring	Prometheus, Grafana	System monitoring
+Logging	ELK Stack (Elastic, Logstash, Kibana)	Log aggregation and analysis
+Error Tracking	Sentry	Application error monitoring
+Code Quality	SonarQube	Static code analysis
+Documentation	Swagger UI	Interactive API documentation
+
+7.3 Database Schema (Data Model)
+
+7.3.1 The Entity-Relationships(ER) diagram:
+
+ 
+The SCMS database is a relational model designed around academic entities and workflows.
+At its core, it uses:
+•	A base users table with role-based specialization
+•	Clear many-to-many relationships (students ↔ courses)
+•	Supporting entities for assignments, grades, reviews, and analytics
+•	Strong referential integrity and auditability
+The design follows:
+•	Normalized schema (3NF)
+•	Clear ownership of data
+•	Scalability for large institutions
+users (Base)
+├── students (extends users)
+├── instructors (extends users)
+│
+courses
+├── assignments
+│   └── grades
+│
+enrollments (junction: students ↔ courses)
+└── grades
+    └── assignment (via assignment_id)
+│
+reviews (students → courses)
+Relationship	Type	Explanation
+Users → Students	One-to-One	A student is a specialized user
+Users → Instructors	One-to-One	An instructor is a specialized user
+Instructor → Courses	One-to-Many	One instructor teaches many courses
+Students ↔ Courses	Many-to-Many	Managed through enrollments
+Course → Assignments	One-to-Many	Each course has multiple assignments
+Assignment → Grades	One-to-Many	Grades per assignment per student
+Student → Reviews	One-to-Many	Students review multiple courses
+Course → Reviews	One-to-Many	Courses receive many reviews
+
+
+7.3.2 Core Tables 
+7.3.2.1. USERS (Base Entity)
+Purpose
+Stores all system users, regardless of role.
+Why it exists
+Avoids duplication and centralizes authentication, authorization, and identity.
+Key characteristics
+•	Single source of truth for login and identity
+•	Role determines permissions and UI behavior
+•	Parent table for Students and Instructors
+Important columns
+•	id (PK): Unique user identifier
+•	email (unique): Login credential
+•	password_hash: Encrypted password
+•	role: ADMIN, INSTRUCTOR, STUDENT
+•	is_active: Soft-delete / suspension support
+•	created_at, updated_at, last_login_at: Audit & security tracking
+________________________________________
+7.3.2.2 STUDENTS (Role-Specific Extension)
+Purpose
+Stores student-specific academic information.
+Relationship
+•	One-to-One with users
+•	students.student_id is also a foreign key to users.id
+Why separate table
+Keeps academic data isolated from generic user identity.
+Key columns
+•	student_id (PK, FK → users.id)
+•	student_number (unique institutional ID)
+•	enrollment_date
+•	expected_graduation
+•	major, minor
+•	gpa, total_credits_earned
+________________________________________
+7.3.2.3 INSTRUCTORS (Role-Specific Extension)
+Purpose
+Stores instructor-specific professional information.
+Relationship
+•	One-to-One with users
+Key columns
+•	instructor_id (PK, FK → users.id)
+•	department
+•	office_location
+•	hire_date
+•	office_hours
+________________________________________
+7.3.2.4 COURSES
+Purpose
+Represents academic courses offered by the institution.
+Relationship
+•	One Instructor → Many Courses
+•	One Course → Many Students (via enrollments)
+Key columns
+•	id (PK)
+•	course_code (unique)
+•	title, description
+•	credits, level, department
+•	max_capacity
+•	status (Draft, Published, Archived, Cancelled)
+•	instructor_id (FK → instructors.instructor_id)
+________________________________________
+7.3.2.5 ENROLLMENTS (Junction Table)
+Purpose
+Handles the many-to-many relationship between Students and Courses.
+Why it’s critical
+Enrollment is not just a link—it contains state and history.
+Relationship
+•	Many Students ↔ Many Courses
+Key columns
+•	id (PK)
+•	student_id (FK → students.student_id)
+•	course_id (FK → courses.id)
+•	status (Pending, Enrolled, Waitlisted, Withdrawn, Completed)
+•	enrollment_date
+•	Unique constraint on (student_id, course_id)
+________________________________________
+7.3.2.6 ASSIGNMENTS
+Purpose
+Represents coursework created by instructors.
+Relationship
+•	One Course → Many Assignments
+Key columns
+•	id (PK)
+•	course_id (FK → courses.id)
+•	title, description
+•	due_date
+•	max_points
+•	submission_type
+________________________________________
+7.3.2.7 GRADES 
+Purpose
+Stores grading outcomes per student per assignment.
+Relationship
+•	One Enrollment → Many Grades
+•	One Assignment → Many Grades
+Key columns
+•	id (PK)
+•	enrollment_id (FK → enrollments.id)
+•	assignment_id (FK → assignments.id)
+•	score, letter_grade
+•	graded_at
+•	feedback
+________________________________________
+7.3.2.8 REVIEWS
+Purpose
+Captures student feedback on completed courses.
+Relationship
+•	One Student → Many Reviews
+•	One Course → Many Reviews
+Key columns
+•	id (PK)
+•	student_id (FK → students.student_id)
+•	course_id (FK → courses.id)
+•	rating (1–5 stars)
+•	comment
+•	created_at
+7.3.3 Complete SQL Schema:
+Below is a clean, production-ready SQL DDL script for creating the SCMS core tables.
+This is MySQL 8+ compatible, normalized, and enforces referential integrity, constraints, and indexes.
+________________________________________
+1. USERS (Base Table)
+CREATE TABLE users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('ADMIN', 'INSTRUCTOR', 'STUDENT') NOT NULL,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    profile_picture_url VARCHAR(500),
+    phone_number VARCHAR(20),
+    address TEXT,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    last_login_at TIMESTAMP NULL,
+
+    INDEX idx_users_email (email),
+    INDEX idx_users_role (role),
+    INDEX idx_users_active (is_active)
+);
+________________________________________
+2. STUDENTS (Extends USERS)
+CREATE TABLE students (
+    student_id BIGINT PRIMARY KEY,
+    student_number VARCHAR(50) NOT NULL UNIQUE,
+    enrollment_date DATE NOT NULL,
+    expected_graduation DATE,
+    major VARCHAR(100),
+    minor VARCHAR(100),
+    gpa DECIMAL(3,2) DEFAULT 0.00,
+    total_credits_earned INT DEFAULT 0,
+
+    CONSTRAINT fk_students_user
+        FOREIGN KEY (student_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+________________________________________
+3. INSTRUCTORS (Extends USERS)
+CREATE TABLE instructors (
+    instructor_id BIGINT PRIMARY KEY,
+    department VARCHAR(100),
+    office_location VARCHAR(100),
+    office_hours VARCHAR(100),
+    hire_date DATE,
+
+    CONSTRAINT fk_instructors_user
+        FOREIGN KEY (instructor_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+________________________________________
+4. COURSES
+CREATE TABLE courses (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    course_code VARCHAR(20) NOT NULL UNIQUE,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    credits INT NOT NULL,
+    department VARCHAR(100),
+    level VARCHAR(50),
+    max_capacity INT NOT NULL,
+    current_enrollment INT DEFAULT 0,
+    status ENUM('DRAFT', 'PUBLISHED', 'ARCHIVED', 'CANCELLED') DEFAULT 'DRAFT',
+    instructor_id BIGINT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_courses_instructor
+        FOREIGN KEY (instructor_id)
+        REFERENCES instructors(instructor_id)
+        ON DELETE SET NULL,
+
+    INDEX idx_courses_code (course_code),
+    INDEX idx_courses_instructor (instructor_id)
+);
+________________________________________
+5. ENROLLMENTS (Junction Table)
+CREATE TABLE enrollments (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    student_id BIGINT NOT NULL,
+    course_id BIGINT NOT NULL,
+    status ENUM(
+        'PENDING',
+        'ENROLLED',
+        'WAITLISTED',
+        'WITHDRAWN',
+        'COMPLETED'
+    ) NOT NULL,
+    enrollment_date DATE NOT NULL,
+
+    CONSTRAINT fk_enrollments_student
+        FOREIGN KEY (student_id)
+        REFERENCES students(student_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_enrollments_course
+        FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT uq_student_course
+        UNIQUE (student_id, course_id),
+
+    INDEX idx_enrollments_student (student_id),
+    INDEX idx_enrollments_course (course_id),
+    INDEX idx_enrollments_status (status)
+);
+________________________________________
+6. ASSIGNMENTS
+CREATE TABLE assignments (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    course_id BIGINT NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    due_date DATE NOT NULL,
+    max_points DECIMAL(5,2) NOT NULL,
+    submission_type ENUM('TEXT', 'FILE', 'URL', 'NONE') NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_assignments_course
+        FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_assignments_course (course_id)
+);
+________________________________________
+7. GRADES
+CREATE TABLE grades (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    enrollment_id BIGINT NOT NULL,
+    assignment_id BIGINT NOT NULL,
+    score DECIMAL(5,2) NOT NULL,
+    letter_grade VARCHAR(2),
+    feedback TEXT,
+    graded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_grades_enrollment
+        FOREIGN KEY (enrollment_id)
+        REFERENCES enrollments(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_grades_assignment
+        FOREIGN KEY (assignment_id)
+        REFERENCES assignments(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_grades_enrollment (enrollment_id),
+    INDEX idx_grades_assignment (assignment_id)
+);
+________________________________________
+8. REVIEWS
+CREATE TABLE reviews (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    student_id BIGINT NOT NULL,
+    course_id BIGINT NOT NULL,
+    rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_reviews_student
+        FOREIGN KEY (student_id)
+        REFERENCES students(student_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_reviews_course
+        FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT uq_student_course_review
+        UNIQUE (student_id, course_id),
+
+    INDEX idx_reviews_course (course_id),
+    INDEX idx_reviews_student (student_id)
+);
+
+"
+...
+2.schema-full.sql
+"
+-- ============================================================================
+-- SCMS (Student and Course Management System) - Full Schema DDL
+-- Version: 2.03
+-- Aligned with: system-architecture.md (Phases & Domain Layering),
+--               schema.sql (structures), PRD-full.md (§7.3)
+--
+-- Conventions:
+--   - SQL-standard identity: BIGINT GENERATED ALWAYS AS IDENTITY
+--   - Status/role: VARCHAR + CHECK (no vendor ENUMs)
+--   - Foreign keys: ON DELETE CASCADE (except courses.instructor_id SET NULL)
+--   - Indexes: As per architecture §6.4 for pagination and performance
+--
+-- Note: GENERATED ALWAYS AS IDENTITY is SQL standard (PostgreSQL, Oracle, etc.).
+-- For MySQL 8, replace with BIGINT AUTO_INCREMENT and drop the GENERATED clause.
+-- ============================================================================
+
+-- --------------------------------------------------------------------------
+-- CLEAN RE-RUN: Drop tables in reverse dependency order (Experience → Foundation)
+-- --------------------------------------------------------------------------
+DROP TABLE IF EXISTS notification_preferences;
+DROP TABLE IF EXISTS notifications;
+DROP TABLE IF EXISTS reviews;
+DROP TABLE IF EXISTS grades;
+DROP TABLE IF EXISTS assignment_submissions;
+DROP TABLE IF EXISTS grading_categories;
+DROP TABLE IF EXISTS assignments;
+DROP TABLE IF EXISTS enrollments;
+DROP TABLE IF EXISTS course_prerequisites;
+DROP TABLE IF EXISTS courses;
+DROP TABLE IF EXISTS password_history;
+DROP TABLE IF EXISTS refresh_tokens;
+DROP TABLE IF EXISTS instructors;
+DROP TABLE IF EXISTS students;
+DROP TABLE IF EXISTS users;
+
+-- =============================================================================
+-- PHASE 1: FOUNDATION LAYER (Identity & Security)
+-- Domain: Auth, Users — tables: users, students, instructors, refresh_tokens, password_history
+-- =============================================================================
+
+-- --------------------------------------------------------------------------
+-- 1.1 USERS (Base identity table)
+-- --------------------------------------------------------------------------
+CREATE TABLE users (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    profile_picture_url VARCHAR(500),
+    phone_number VARCHAR(20),
+    address TEXT,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_login_at TIMESTAMP NULL,
+    CONSTRAINT uq_users_email UNIQUE (email),
+    CONSTRAINT chk_users_role CHECK (role IN ('ADMIN', 'INSTRUCTOR', 'STUDENT'))
+);
+
+-- --------------------------------------------------------------------------
+-- 1.2 STUDENTS (Extends users)
+-- --------------------------------------------------------------------------
+CREATE TABLE students (
+    student_id BIGINT PRIMARY KEY,
+    student_number VARCHAR(50) NOT NULL,
+    enrollment_date DATE NOT NULL,
+    expected_graduation DATE,
+    major VARCHAR(100),
+    minor VARCHAR(100),
+    gpa DECIMAL(3,2) DEFAULT 0.00,
+    total_credits_earned INT DEFAULT 0,
+    CONSTRAINT uq_students_student_number UNIQUE (student_number),
+    CONSTRAINT fk_students_user
+        FOREIGN KEY (student_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- 1.3 INSTRUCTORS (Extends users)
+-- --------------------------------------------------------------------------
+CREATE TABLE instructors (
+    instructor_id BIGINT PRIMARY KEY,
+    department VARCHAR(100),
+    office_location VARCHAR(100),
+    office_hours VARCHAR(100),
+    hire_date DATE,
+    CONSTRAINT fk_instructors_user
+        FOREIGN KEY (instructor_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- 1.4 REFRESH_TOKENS (JWT refresh token storage)
+-- --------------------------------------------------------------------------
+CREATE TABLE refresh_tokens (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    token_hash VARCHAR(255) NOT NULL,
+    expires_at TIMESTAMP NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_refresh_tokens_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- 1.5 PASSWORD_HISTORY (Prevent reuse of last N passwords — PRD FRAUTH009)
+-- --------------------------------------------------------------------------
+CREATE TABLE password_history (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_password_history_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- Phase 1 indexes (Foundation)
+-- --------------------------------------------------------------------------
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_users_role ON users(role);
+CREATE INDEX idx_users_is_active ON users(is_active);
+CREATE INDEX idx_refresh_tokens_user_id ON refresh_tokens(user_id);
+CREATE INDEX idx_refresh_tokens_expires_at ON refresh_tokens(expires_at);
+CREATE INDEX idx_password_history_user_id ON password_history(user_id);
+
+-- =============================================================================
+-- PHASE 2: ACADEMIC CORE LAYER (Catalog & Enrollment)
+-- Domain: Courses, Enrollment — tables: courses, course_prerequisites, enrollments
+-- =============================================================================
+
+-- --------------------------------------------------------------------------
+-- 2.1 COURSES
+-- --------------------------------------------------------------------------
+CREATE TABLE courses (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    course_code VARCHAR(20) NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    credits INT NOT NULL,
+    department VARCHAR(100),
+    level VARCHAR(50),
+    max_capacity INT NOT NULL,
+    current_enrollment INT DEFAULT 0,
+    status VARCHAR(20) DEFAULT 'DRAFT',
+    instructor_id BIGINT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_courses_course_code UNIQUE (course_code),
+    CONSTRAINT chk_courses_status CHECK (status IN ('DRAFT', 'PUBLISHED', 'ARCHIVED', 'CANCELLED')),
+    CONSTRAINT fk_courses_instructor
+        FOREIGN KEY (instructor_id)
+        REFERENCES instructors(instructor_id)
+        ON DELETE SET NULL
+);
+
+-- --------------------------------------------------------------------------
+-- 2.2 COURSE_PREREQUISITES (Self-referencing many-to-many: course → prerequisite courses)
+-- --------------------------------------------------------------------------
+CREATE TABLE course_prerequisites (
+    course_id BIGINT NOT NULL,
+    prerequisite_course_id BIGINT NOT NULL,
+    PRIMARY KEY (course_id, prerequisite_course_id),
+    CONSTRAINT chk_course_prereq_no_self CHECK (course_id != prerequisite_course_id),
+    CONSTRAINT fk_course_prereq_course
+        FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_course_prereq_prerequisite
+        FOREIGN KEY (prerequisite_course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- 2.3 ENROLLMENTS (Junction: students ↔ courses)
+-- --------------------------------------------------------------------------
+CREATE TABLE enrollments (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    student_id BIGINT NOT NULL,
+    course_id BIGINT NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    enrollment_date DATE NOT NULL,
+    CONSTRAINT uq_enrollments_student_course UNIQUE (student_id, course_id),
+    CONSTRAINT chk_enrollments_status CHECK (
+        status IN ('PENDING', 'ENROLLED', 'WAITLISTED', 'WITHDRAWN', 'COMPLETED')
+    ),
+    CONSTRAINT fk_enrollments_student
+        FOREIGN KEY (student_id)
+        REFERENCES students(student_id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_enrollments_course
+        FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- Phase 2 indexes (Academic Core)
+-- --------------------------------------------------------------------------
+CREATE INDEX idx_courses_course_code ON courses(course_code);
+CREATE INDEX idx_courses_instructor_id ON courses(instructor_id);
+CREATE INDEX idx_courses_status ON courses(status);
+CREATE INDEX idx_courses_department ON courses(department);
+CREATE INDEX idx_course_prerequisites_course_id ON course_prerequisites(course_id);
+CREATE INDEX idx_course_prerequisites_prerequisite_course_id ON course_prerequisites(prerequisite_course_id);
+CREATE INDEX idx_enrollments_student_id ON enrollments(student_id);
+CREATE INDEX idx_enrollments_course_id ON enrollments(course_id);
+CREATE INDEX idx_enrollments_status ON enrollments(status);
+
+-- =============================================================================
+-- PHASE 3: ACADEMIC WORKFLOW LAYER (Active Participation)
+-- Domain: Assignments, Grades — tables: assignments, grading_categories, assignment_submissions, grades
+-- =============================================================================
+
+-- --------------------------------------------------------------------------
+-- 3.1 ASSIGNMENTS
+-- --------------------------------------------------------------------------
+CREATE TABLE assignments (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    course_id BIGINT NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    due_date DATE NOT NULL,
+    max_points DECIMAL(5,2) NOT NULL,
+    submission_type VARCHAR(10) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT chk_assignments_submission_type CHECK (
+        submission_type IN ('TEXT', 'FILE', 'URL', 'NONE')
+    ),
+    CONSTRAINT fk_assignments_course
+        FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- 3.2 GRADING_CATEGORIES (Weighted categories per course — e.g. Exams 40%, Homework 30%)
+-- --------------------------------------------------------------------------
+CREATE TABLE grading_categories (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    course_id BIGINT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    weight_percent DECIMAL(5,2) NOT NULL,
+    display_order INT DEFAULT 0,
+    CONSTRAINT chk_grading_categories_weight CHECK (weight_percent >= 0 AND weight_percent <= 100),
+    CONSTRAINT fk_grading_categories_course
+        FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- 3.3 ASSIGNMENT_SUBMISSIONS (Per enrollment per assignment; history allowed)
+-- --------------------------------------------------------------------------
+CREATE TABLE assignment_submissions (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    enrollment_id BIGINT NOT NULL,
+    assignment_id BIGINT NOT NULL,
+    content_text TEXT,
+    file_url VARCHAR(500),
+    submission_url VARCHAR(500),
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_assignment_submissions_enrollment
+        FOREIGN KEY (enrollment_id)
+        REFERENCES enrollments(id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_assignment_submissions_assignment
+        FOREIGN KEY (assignment_id)
+        REFERENCES assignments(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- 3.4 GRADES (Per enrollment, per assignment)
+-- --------------------------------------------------------------------------
+CREATE TABLE grades (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    enrollment_id BIGINT NOT NULL,
+    assignment_id BIGINT NOT NULL,
+    score DECIMAL(5,2) NOT NULL,
+    letter_grade VARCHAR(2),
+    feedback TEXT,
+    graded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_grades_enrollment
+        FOREIGN KEY (enrollment_id)
+        REFERENCES enrollments(id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_grades_assignment
+        FOREIGN KEY (assignment_id)
+        REFERENCES assignments(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- Phase 3 indexes (Academic Workflow)
+-- --------------------------------------------------------------------------
+CREATE INDEX idx_assignments_course_id ON assignments(course_id);
+CREATE INDEX idx_assignments_due_date ON assignments(due_date);
+CREATE INDEX idx_grading_categories_course_id ON grading_categories(course_id);
+CREATE INDEX idx_assignment_submissions_enrollment_id ON assignment_submissions(enrollment_id);
+CREATE INDEX idx_assignment_submissions_assignment_id ON assignment_submissions(assignment_id);
+CREATE INDEX idx_grades_enrollment_id ON grades(enrollment_id);
+CREATE INDEX idx_grades_assignment_id ON grades(assignment_id);
+
+-- =============================================================================
+-- PHASE 4: EXPERIENCE LAYER (Engagement & Read-Aggregates)
+-- Domain: Reviews, Dashboards, Notifications — tables: reviews, notifications, notification_preferences
+-- =============================================================================
+
+-- --------------------------------------------------------------------------
+-- 4.1 REVIEWS (Course reviews by students; one per student per course)
+-- --------------------------------------------------------------------------
+CREATE TABLE reviews (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    student_id BIGINT NOT NULL,
+    course_id BIGINT NOT NULL,
+    rating INT NOT NULL,
+    comment TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_reviews_student_course UNIQUE (student_id, course_id),
+    CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5),
+    CONSTRAINT fk_reviews_student
+        FOREIGN KEY (student_id)
+        REFERENCES students(student_id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_reviews_course
+        FOREIGN KEY (course_id)
+        REFERENCES courses(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- 4.2 NOTIFICATIONS (In-app / email; read status, archiving per PRD)
+-- --------------------------------------------------------------------------
+CREATE TABLE notifications (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    body TEXT,
+    read_at TIMESTAMP NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT chk_notifications_type CHECK (
+        type IN (
+            'ASSIGNMENT_DEADLINE',
+            'GRADE_POSTED',
+            'ENROLLMENT_CONFIRMATION',
+            'ENROLLMENT_WAITLIST',
+            'SYSTEM_ANNOUNCEMENT',
+            'COURSE_UPDATE',
+            'OTHER'
+        )
+    ),
+    CONSTRAINT fk_notifications_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- 4.3 NOTIFICATION_PREFERENCES (User-configurable channels and types)
+-- --------------------------------------------------------------------------
+CREATE TABLE notification_preferences (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    channel VARCHAR(20) NOT NULL,
+    notification_type VARCHAR(50) NOT NULL,
+    enabled BOOLEAN DEFAULT TRUE,
+    CONSTRAINT uq_notification_preferences_user_channel_type UNIQUE (user_id, channel, notification_type),
+    CONSTRAINT chk_notification_preferences_channel CHECK (channel IN ('IN_APP', 'EMAIL')),
+    CONSTRAINT fk_notification_preferences_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+-- --------------------------------------------------------------------------
+-- Phase 4 indexes (Experience)
+-- --------------------------------------------------------------------------
+CREATE INDEX idx_reviews_course_id ON reviews(course_id);
+CREATE INDEX idx_reviews_student_id ON reviews(student_id);
+CREATE INDEX idx_notifications_user_id ON notifications(user_id);
+CREATE INDEX idx_notifications_read_at ON notifications(read_at);
+CREATE INDEX idx_notifications_created_at ON notifications(created_at);
+CREATE INDEX idx_notification_preferences_user_id ON notification_preferences(user_id);
+
+-- ============================================================================
+-- END OF SCHEMA
+-- ============================================================================
+
+"
+...
+3.modules.md
+"
+# SCMS Modules — Epics, Features & Sub-features
+
+**Product:** Student and Course Management System (SCMS)  
+**Purpose:** Canonical module breakdown for development, estimation, and phased implementation.  
+**Audience:** Product, engineering, and delivery.
+
+---
+
+## Contents
+
+| # | Module | Implementation Phase |
+|---|--------|------------------------|
+| 1 | [Auth](#1-auth) | Phase 1 – Foundation |
+| 2 | [Users](#2-users) | Phase 1 – Foundation |
+| 3 | [Courses](#3-courses) | Phase 2 – Academic Core |
+| 4 | [Enrollment](#4-enrollment) | Phase 2 – Academic Core |
+| 5 | [Assignments](#5-assignments) | Phase 3 – Academic Workflow |
+| 6 | [Grades](#6-grades) | Phase 3 – Academic Workflow |
+| 7 | [Reviews](#7-reviews) | Phase 4 – Experience & Insights |
+| 8 | [Dashboards](#8-dashboards) | Phase 4 – Experience & Insights |
+| 9 | [Reports](#9-reports) | Phase 4 – Experience & Insights |
+| 10 | [Notifications](#10-notifications) | Phase 4 – Experience & Insights |
+
+---
+
+## 1. Auth
+
+**Phase:** 1 – Foundation Layer  
+**Epic:** Auth: Secure access & identity
+
+### 1.1 User registration
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Email + password registration | Users register with email and password; credentials stored securely. |
+| Email verification for activation | Account activation required via email link before full access. |
+
+### 1.2 Login
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Email/password login | Authenticate with email and password; issue JWT (access + refresh). |
+| "Remember Me" (30-day cookie) | Optional long-lived session via secure, HTTP-only cookie. |
+| Invalid-credential error handling | Clear, safe error messages; no user enumeration. |
+
+### 1.3 Session & password management
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Session expiry after 24h inactivity | Automatic session invalidation; refresh token flow for extension. |
+| Password reset via email link | Time-limited link; invalidate after use. |
+| Password rules | Minimum 8 characters; 1 uppercase, 1 lowercase, 1 number, 1 special character. |
+| No reuse of last 5 passwords | Enforce on password change. |
+| Lockout after 10 failed attempts (15 min) | Temporary lockout; clear messaging and optional admin unlock. |
+
+### 1.4 Role-based access control (RBAC)
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Permission matrix enforcement | Admin / Instructor / Student permissions per PRD §5.1.2. |
+| Role-appropriate UI and API access | Hide/disable UI and enforce same rules at API layer. |
+
+---
+
+## 2. Users
+
+**Phase:** 1 – Foundation Layer  
+**Epic:** Users: Profile & role management
+
+### 2.1 User profile (CRUD)
+
+| Sub-feature | Description |
+|-------------|-------------|
+| View/edit own profile | Users can view and update their own profile within role constraints. |
+| Profile fields | First name, last name, email, phone, address, profile picture, bio. |
+| Role-specific fields | **Student:** major, GPA, enrollment date, expected graduation. **Instructor:** department, office, hire date, office hours. **Admin:** department, position, start date. |
+
+### 2.2 Profile assets
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Profile picture upload | Max 5MB; JPG/PNG; stored via defined file strategy. |
+| Audit log for profile changes | All profile updates logged (who, when, what). |
+
+### 2.3 Role assignment & permissions
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Assign role at user creation | Admin sets role when creating user; student/instructor extensions created as needed. |
+| Change user roles | Admin can change role; guardrails for last admin. |
+| Prevent removal of last admin | System prevents deactivating or demoting the last admin. |
+| Immediate permission refresh on role change | Permissions and UI reflect new role without re-login (or require re-login per policy). |
+| Role-appropriate UI only | UI shows only actions allowed for current role. |
+
+---
+
+## 3. Courses
+
+**Phase:** 2 – Academic Core  
+**Epic:** Courses: Lifecycle & catalog
+
+### 3.1 Course lifecycle (CRUD)
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Create course (instructor/admin) | Instructors create courses they will teach; admins can create any course. |
+| Required fields | Course code (unique), title, description, credits, department, level, max capacity. |
+| Optional fields | Prerequisites, schedule, room, syllabus, learning objectives. |
+| Statuses | Draft → Published → Archived, Cancelled. |
+| Admin-only permanent delete | Only admin can permanently delete; instructors may archive/cancel per policy. |
+| Notify enrolled students on published course updates | When course moves to Published or material changes, notify enrolled students. |
+
+### 3.2 Course catalog & discovery
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Browse catalog | All roles can browse published courses. |
+| Search | By keyword, department, instructor, course code. |
+| Filters | Department, level, credits, instructor, schedule, availability. |
+| Sort | Title, course code, instructor, enrollment count. |
+| Pagination | 10 / 25 / 50 items per page. |
+
+### 3.3 Syllabus & content
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Syllabus upload (PDF/DOCX) | Instructors attach syllabus document per course. |
+| Course materials | Documents, links, videos, images; organized in folders/categories. |
+| Course announcements | Course-level announcements; visible to enrolled students and instructors. |
+| Access restricted | Materials and syllabus only for enrolled students and course instructors. |
+
+---
+
+## 4. Enrollment
+
+**Phase:** 2 – Academic Core  
+**Epic:** Enrollment: Enroll, waitlist & capacity
+
+### 4.1 Enroll / withdraw
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Enroll in published courses | Students can enroll only in courses with status Published. |
+| Validation | Prerequisites, capacity, and time conflicts checked before enrollment. |
+| Statuses | Pending, Enrolled, Waitlisted, Withdrawn, Completed. |
+| Withdraw before deadline | Self-service withdrawal within configured deadline. |
+| Late withdrawal requires admin approval | After deadline, withdrawal request goes to admin for approval. |
+
+### 4.2 Prerequisite & waitlist
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Prerequisite check (completed with min grade) | Enforce completion of prerequisite courses with minimum grade. |
+| Prerequisite overrides | Instructor or admin can grant override; recorded for audit. |
+| Waitlist FCFS | First-come, first-served order when course is at capacity. |
+| Notify when spot available | Notify next waitlisted student when a spot opens. |
+| Waitlist offer expiry (24h) | Offer to join expires after 24 hours if not accepted. |
+
+### 4.3 Capacity
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Real-time enrollment count on catalog | Current enrollment shown on course listing (cached/updated on change). |
+| Auto-close enrollment at capacity | No new enrollments when at max capacity; new requests go to waitlist. |
+| Capacity override (admin/instructor) | Admin or course instructor can allow enrollment over capacity. |
+| Capacity utilization reports | Reports showing fill rates and utilization by course/department. |
+
+---
+
+## 5. Assignments
+
+**Phase:** 3 – Academic Workflow  
+**Epic:** Assignments: Create, submit & track
+
+### 5.1 Assignment creation
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Create assignments | Title, description, due date, max points, submission type. |
+| Submission types | Text entry, file upload, URL, no submission. |
+| File rules | Max 100MB; allowed types: PDF, DOC, DOCX, PPT, ZIP. |
+
+### 5.2 Submission
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Submit before due date | Enrolled students can submit until due date/time. |
+| Late submission flag and optional penalty | Late submissions marked; optional grade penalty configurable. |
+| Submission history for audit | All submissions and versions retained for audit. |
+
+### 5.3 Assignment visibility & access
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Assignments visible to enrolled students | Only enrolled students see and submit assignments. |
+| Instructor view of submissions and status | Instructors see list of submissions, status, and late flag per student. |
+
+---
+
+## 6. Grades
+
+**Phase:** 3 – Academic Workflow  
+**Epic:** Grades: Entry, weights & feedback
+
+### 6.1 Grade entry
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Enter grades per assignment | Instructor (or admin) enters grade per student per assignment. |
+| Support points, percentage, letter grade | Multiple input formats; stored consistently. |
+
+### 6.2 Weighted grading
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Weighted categories | e.g. Exams 40%, Homework 30%, Projects 30%. |
+| Automatic final grade from weights | System computes final grade from category weights and assignment scores. |
+
+### 6.3 Feedback & rubrics
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Text feedback on submissions | Instructor can add written feedback per submission. |
+| Rubric-based grading (customizable criteria) | Optional rubric with criteria and points; grade from rubric. |
+| Optional peer review | Selected assignments can use peer review. |
+| Optional anonymous peer feedback | Peer feedback can be anonymous. |
+| Feedback analytics | Aggregated view of common challenges or patterns (e.g. for instructors). |
+
+### 6.4 Grade governance
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Grade change history | All grade changes logged (who, when, previous/new value). |
+| Final grade submission with admin approval | Workflow for submitting final course grade; admin approval where required. |
+| Grade distribution analytics for instructors | Charts/stats on grade distribution per assignment or course. |
+
+---
+
+## 7. Reviews
+
+**Phase:** 4 – Experience & Insights  
+**Epic:** Reviews: Course rating & moderation
+
+### 7.1 Course reviews
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Submit review (1–5 stars, comment) | Students submit after course completion (enrollment status = Completed). |
+| Edit review within 7 days | Student can edit own review within 7 days of submission. |
+| Average rating on course page | Aggregate rating and count displayed on course catalog/detail. |
+
+### 7.2 Moderation
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Admin: view/moderate/delete all reviews | Full visibility and moderation (edit/delete) over all reviews. |
+| Instructor: respond to reviews for their courses | Instructors can post a response to reviews on courses they teach. |
+| Students: view all reviews | Students can read all published reviews for discovery. |
+
+---
+
+## 8. Dashboards
+
+**Phase:** 4 – Experience & Insights  
+**Epic:** Dashboards: Role-specific home
+
+### 8.1 Admin dashboard
+
+| Sub-feature | Description |
+|-------------|-------------|
+| System health | Key health and availability metrics. |
+| Recent user activity | Summary of recent logins, enrollments, or critical actions. |
+| Enrollment stats | High-level enrollment counts and trends. |
+| Pending approvals | List of items requiring admin approval (e.g. late withdrawals, overrides). |
+| System notifications | Inbox or list of system-wide notifications. |
+
+### 8.2 Instructor dashboard
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Assigned courses | List of courses taught by the instructor. |
+| Upcoming assignments to grade | Assignments with pending submissions. |
+| Student performance overview | Aggregate or per-course performance indicators. |
+| Course review summary | Recent ratings and review counts for their courses. |
+| Office hours | Display of configured office hours. |
+
+### 8.3 Student dashboard
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Current enrollments | List of current courses. |
+| Upcoming assignment deadlines | Assignments with due dates. |
+| Recent grades | Recently posted grades. |
+| Academic progress | Progress toward degree or completion (e.g. credits, GPA). |
+| Course recommendations | Suggested courses (e.g. by department, level, or completion). |
+
+---
+
+## 9. Reports
+
+**Phase:** 4 – Experience & Insights  
+**Epic:** Reports: Analytics & compliance
+
+### 9.1 Report categories
+
+| Report type | Description |
+|-------------|-------------|
+| Enrollment reports | By department, course, instructor, demographic. |
+| Performance reports | Grade distributions, success rates, trends over time. |
+| Instructor reports | Workload, student evaluations, course ratings. |
+| System usage reports | Active users, peak times, feature usage. |
+| Compliance reports | FERPA, accessibility, data retention as required. |
+
+---
+
+## 10. Notifications
+
+**Phase:** 4 – Experience & Insights  
+**Epic:** Notifications: Alerts & preferences
+
+### 10.1 Notification types
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Assignment deadlines | Reminders before or on due date. |
+| Grade postings | When a grade is published for the student. |
+| Enrollment confirmations | When enrollment or waitlist offer is confirmed. |
+| System announcements | Institution-wide or role-based announcements. |
+
+### 10.2 Delivery & preferences
+
+| Sub-feature | Description |
+|-------------|-------------|
+| In-app notifications | Notification center or bell icon with list. |
+| Email digest | Optional email summary (e.g. daily or weekly). |
+| User-configurable preferences | Per-type and per-channel on/off. |
+
+### 10.3 Lifecycle
+
+| Sub-feature | Description |
+|-------------|-------------|
+| Read/unread status | Track whether user has seen the notification. |
+| Auto-archive after 90 days | Notifications archived or purged after 90 days. |
+
+---
+
+## Phased implementation summary
+
+| Phase | Name | Modules |
+|-------|------|---------|
+| **1** | Foundation Layer | Auth, Users (RBAC, core entities, Flyway baseline) |
+| **2** | Academic Core | Courses, Enrollment (prerequisites, waitlist, capacity) |
+| **3** | Academic Workflow | Assignments, Grades (submissions, weighted grading, feedback) |
+| **4** | Experience & Insights | Reviews, Dashboards, Reports, Notifications |
+
+Dependencies between phases: each phase builds on the previous; Phase 1 is required for all others. Within Phase 2, Courses precede Enrollment; within Phase 3, Assignments precede Grades (and Submissions). Phase 4 modules consume data from Phases 1–3 and do not change core domain schema.
+
+---
+
+*This document is the single source of truth for SCMS module breakdown. Update it when PRD scope or phased roadmap changes.*
+
+"
+...
+4.system-architecture.md
+"
+---
+title: SCMS System Architecture
+system: Student & Course Management System (SCMS)
+version: "1.0"
+status: Draft
+last_updated: 2026-02-17
+---
+
+# SCMS System Architecture
+
+This document defines the **production-grade architecture** for the Student & Course Management System (SCMS), aligned with PRD v2.03 and the project’s governance rules. It is intended to be a long-lived reference for implementation and architectural decision-making.
+
+## Table of Contents
+
+- [1. Purpose & Audience](#1-purpose--audience)
+- [2. Fixed Technology Stack](#2-fixed-technology-stack)
+- [3. Architecture Governance](#3-architecture-governance)
+  - [3.1 Phased implementation roadmap (mandatory)](#31-phased-implementation-roadmap-mandatory)
+  - [3.2 Critical dependency direction (non-negotiable)](#32-critical-dependency-direction-non-negotiable)
+  - [3.3 Four domain layers (explicit modeling)](#33-four-domain-layers-explicit-modeling)
+  - [3.4 Allowed vs forbidden dependencies](#34-allowed-vs-forbidden-dependencies)
+  - [3.5 How boundaries are enforced](#35-how-boundaries-are-enforced)
+- [4. High-Level System Architecture](#4-high-level-system-architecture)
+  - [4.1 Component diagram](#41-component-diagram)
+  - [4.2 API boundary and ownership](#42-api-boundary-and-ownership)
+- [5. Backend Architecture (Spring Boot)](#5-backend-architecture-spring-boot)
+  - [5.1 Layering model](#51-layering-model)
+  - [5.2 Feature-based package structure](#52-feature-based-package-structure)
+  - [5.3 Module dependency diagram](#53-module-dependency-diagram)
+  - [5.4 Dependency enforcement guidelines](#54-dependency-enforcement-guidelines)
+- [6. Database Architecture & Schema Governance (MySQL + Flyway)](#6-database-architecture--schema-governance-mysql--flyway)
+  - [6.1 Schema ownership boundaries](#61-schema-ownership-boundaries)
+  - [6.2 Flyway migration governance](#62-flyway-migration-governance)
+  - [6.3 Preventing schema drift](#63-preventing-schema-drift)
+  - [6.4 Indexing & pagination requirements](#64-indexing--pagination-requirements)
+- [7. Security Architecture (JWT + RBAC)](#7-security-architecture-jwt--rbac)
+  - [7.1 JWT access + refresh flow](#71-jwt-access--refresh-flow)
+  - [7.2 RBAC enforcement strategy](#72-rbac-enforcement-strategy)
+  - [7.3 Experience layer read-only enforcement](#73-experience-layer-read-only-enforcement)
+- [8. Scalability & Non-Functional Requirements](#8-scalability--non-functional-requirements)
+  - [8.1 Stateless backend strategy](#81-stateless-backend-strategy)
+  - [8.2 Redis caching strategy](#82-redis-caching-strategy)
+  - [8.3 Reporting isolation](#83-reporting-isolation)
+  - [8.4 Horizontal scaling approach](#84-horizontal-scaling-approach)
+- [9. Key Data Flows](#9-key-data-flows)
+  - [9.1 Login](#91-login)
+  - [9.2 Enrollment](#92-enrollment)
+  - [9.3 Assignment submission](#93-assignment-submission)
+  - [9.4 Grade calculation](#94-grade-calculation)
+  - [9.5 Dashboard reporting](#95-dashboard-reporting)
+- [10. Frontend Architecture (React)](#10-frontend-architecture-react)
+  - [10.1 Project structure](#101-project-structure)
+  - [10.2 Redux Toolkit + React Query integration](#102-redux-toolkit--react-query-integration)
+  - [10.3 Role-based rendering & protected routes](#103-role-based-rendering--protected-routes)
+  - [10.4 Preventing cross-feature circular imports](#104-preventing-cross-feature-circular-imports)
+- [11. Phased Delivery Guidance](#11-phased-delivery-guidance)
+- [Appendix A: API Conventions](#appendix-a-api-conventions)
+- [Appendix B: Glossary](#appendix-b-glossary)
+
+---
+
+## 1. Purpose & Audience
+
+- **Onboarding**: Explain system boundaries, module responsibilities, and how to add features safely.
+- **Architecture reviews**: Provide dependency rules and enforcement mechanisms.
+- **Decision reference**: Capture “why” behind layering, schema ownership, and read-only Experience constraints.
+- **Implementation guidance**: Show project structure and data flows for core use cases.
+
+---
+
+## 2. Fixed Technology Stack
+
+| Concern | Technology | Notes |
+|--------|------------|------|
+| Frontend | React 18, TypeScript | Feature-oriented UI modules |
+| Client state | Redux Toolkit | Auth + UI state |
+| Server state | React Query | Caching, pagination, invalidation |
+| Backend | Spring Boot 3, Java 17 | REST API |
+| Security | Spring Security 6, JWT (access + refresh), RBAC | Method-level security |
+| Database | MySQL 8 | Core source of truth |
+| Cache | Redis | Token/session, caching, short-lived aggregates |
+| Deployment | Docker, GitHub Actions | CI/CD pipeline + containerized runtime |
+
+---
+
+## 3. Architecture Governance
+
+### 3.1 Phased implementation roadmap (mandatory)
+
+SCMS must be implemented and shipped in strict dependency order:
+
+| Phase | Layer | Modules | Why this order is enforced |
+|------:|-------|---------|----------------------------|
+| 1 | Foundation | Auth → Users | Identity + roles are foundational for all other access rules and ownership constraints |
+| 2 | Academic Core | Courses → Enrollment | Enrollment depends on courses and user roles; course ownership must exist first |
+| 3 | Academic Workflow | Assignments → Grades | Grades depend on enrollment and assignments; workflow assumes stable core |
+| 4 | Experience | Reviews, Dashboards, Reports, Notifications | Read-only consumers; must not reshape core data model |
+
+**How the architecture enforces ordering**
+
+- **Code dependencies**: higher-phase packages may import lower-phase packages; the inverse is forbidden.
+- **Schema dependencies**: Flyway migrations for later phases depend on tables created in earlier phases.
+- **API contracts**: Experience layer aggregates via dedicated endpoints and/or views; it does not create new invariants in core tables.
+
+### 3.2 Critical dependency direction (non-negotiable)
+
+Dependency chain:
+
+```
+Auth → Users → Courses → Enrollment → Assignments → Grades
+```
+
+Experience modules (**Reviews, Dashboards, Reports, Notifications**):
+
+- **Consume** core data via read models
+- Must **not** drive schema changes in core
+- Must **not** introduce backward dependencies
+- Must **not** mutate core entities directly
+
+### 3.3 Four domain layers (explicit modeling)
+
+| Layer | Modules | Responsibilities | Owns tables (examples) | May depend on |
+|-------|---------|------------------|------------------------|---------------|
+| Foundation | Auth, Users | Identity, tokens, RBAC, user profiles | `users`, `students`, `instructors`, `refresh_tokens` | `common` only |
+| Academic Core | Courses, Enrollment | Course lifecycle, catalog, enrollment workflows | `courses`, `enrollments`, `course_prerequisites` | Foundation |
+| Academic Workflow | Assignments, Grades | Assignments, submissions, grading, weighted calcs | `assignments`, `assignment_submissions`, `grades` | Core + Foundation |
+| Experience | Reviews, Dashboards, Reports, Notifications | UX aggregation, analytics, notifications | `reviews`, `notifications`, reporting views | Read-only on lower layers |
+
+### 3.4 Allowed vs forbidden dependencies
+
+**Allowed**
+
+- Lower → higher: **never**
+- Higher → lower: **yes**, but with constraints:
+  - Experience can query lower layers **read-only**
+  - Cross-layer writes must happen through the owning layer’s service API
+
+**Forbidden (examples)**
+
+- Any `foundation/*` package importing `core/*`, `workflow/*`, or `experience/*`
+- Any `core/*` package importing `workflow/*` or `experience/*`
+- Any core service that calls an Experience service
+- Experience endpoints that update core tables (directly or via hidden service calls)
+
+### 3.5 How boundaries are enforced
+
+**Package/module level**
+
+- **Feature-based packaging**: each module contains `controller`, `service`, `repository`, `dto`, `mapper`, `domain`.
+- **ArchUnit tests (recommended)**: enforce “no imports from higher layers” and “Experience cannot use repositories of core”.
+- **Visibility**: prefer package-private domain helpers; expose explicit service interfaces for cross-module collaboration.
+- **Dependency inversion**: when a lower layer needs an abstraction, define it in the lower layer and implement it in the higher layer (rare; use carefully).
+
+**Database/schema level**
+
+- **Ownership**: only a module’s migrations modify that module’s tables.
+- **Read-only roles**: Experience/reporting DB users are read-only for core schemas.
+- **Views for reporting**: Experience can create views/materialized tables in its own schema, sourcing core tables via `SELECT`.
+
+---
+
+## 4. High-Level System Architecture
+
+### 4.1 Component diagram
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│  Browser (React 18 + TS, Redux Toolkit + React Query)                    │
+└────────────────────────────────┬────────────────────────────────────────┘
+                                 │ HTTPS
+                                 ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         Load Balancer / Ingress                          │
+└────────────────────────────────┬────────────────────────────────────────┘
+                                 │
+           ┌─────────────────────┼─────────────────────┐
+           ▼                     ▼                     ▼
+┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐
+│  SCMS API         │  │  SCMS API         │  │  SCMS API         │
+│  (Spring Boot 3)  │  │  (Spring Boot 3)  │  │  (Spring Boot 3)…  │
+└────────┬──────────┘  └────────┬──────────┘  └────────┬──────────┘
+         │                     │                     │
+         └─────────────────────┼─────────────────────┘
+                               │
+           ┌───────────────────┼───────────────────┐
+           ▼                   ▼                   ▼
+    ┌────────────┐      ┌────────────┐      ┌────────────────────┐
+    │   Redis    │      │   MySQL    │      │   MySQL Read        │
+    │ Tokens +   │      │  Primary   │      │   Replica           │
+    │   Cache    │      │            │      │ (Reporting/Read-heavy)│
+    └────────────┘      └────────────┘      └────────────────────┘
+```
+
+### 4.2 API boundary and ownership
+
+| API Surface | Owner layer | Notes |
+|------------|-------------|------|
+| `/api/auth/*` | Foundation | Login, register, refresh, logout |
+| `/api/users/*`, `/api/me` | Foundation | Profile CRUD, admin role assignment |
+| `/api/courses/*` | Academic Core | Catalog, CRUD, search, pagination |
+| `/api/enrollments/*` | Academic Core | Enrollment/workflow and validation |
+| `/api/assignments/*`, `/api/submissions/*` | Academic Workflow | Assignments + submissions |
+| `/api/grades/*` | Academic Workflow | Grade entry + calculations |
+| `/api/reviews/*` | Experience | Writes only to `reviews` (owned table) |
+| `/api/dashboards/*`, `/api/reports/*` | Experience | Read-only aggregation endpoints |
+| `/api/notifications/*` | Experience | Writes only to `notifications` + preferences |
+
+---
+
+## 5. Backend Architecture (Spring Boot)
+
+### 5.1 Layering model
+
+**Standard request path**
+
+```
+Controller → Service → Domain → Repository
+          ↘ DTO/Mapper ↗
+```
+
+- **Controller**: HTTP + validation + authentication/authorization annotations.
+- **Service**: transactions, orchestration, business rules, invariants.
+- **Domain**: entities + value objects; minimal framework leakage.
+- **Repository**: persistence, query methods, paging.
+
+### 5.2 Feature-based package structure
+
+> Root package: `com.scms`
+
+```text
+com.scms/
+  common/
+    config/
+    exception/
+    util/
+  security/
+    JwtFilter.java
+    SecurityConfig.java
+    JwtService.java
+
+  foundation/
+    auth/
+      controller/ service/ repository/ dto/ mapper/ domain/
+    user/
+      controller/ service/ repository/ dto/ mapper/ domain/
+
+  core/
+    course/
+      controller/ service/ repository/ dto/ mapper/ domain/
+    enrollment/
+      controller/ service/ repository/ dto/ mapper/ domain/
+
+  workflow/
+    assignment/
+      controller/ service/ repository/ dto/ mapper/ domain/
+    grade/
+      controller/ service/ repository/ dto/ mapper/ domain/
+
+  experience/
+    review/
+      controller/ service/ repository/ dto/ mapper/ domain/
+    dashboard/
+      controller/ service/ dto/
+    report/
+      controller/ service/ dto/
+    notification/
+      controller/ service/ repository/ dto/ mapper/ domain/
+```
+
+### 5.3 Module dependency diagram
+
+```text
+                    ┌─────────────┐
+                    │   common    │
+                    └──────┬──────┘
+                           │
+                    ┌──────▼──────┐
+                    │  security   │
+                    └──────┬──────┘
+                           │
+          ┌────────────────┼────────────────┐
+          │                │                │
+    ┌─────▼─────┐   ┌──────▼──────┐
+    │   auth    │   │    user     │   (foundation)
+    └─────┬─────┘   └──────┬──────┘
+          └────────────────┼────────────────┘
+                           │
+                    ┌──────▼──────┐
+                    │   course     │
+                    └──────┬──────┘
+                           │
+                    ┌──────▼──────┐
+                    │ enrollment   │   (core)
+                    └──────┬──────┘
+                           │
+          ┌────────────────┼────────────────┐
+          │                │                │
+    ┌─────▼─────┐   ┌──────▼──────┐
+    │assignment │   │    grade    │   (workflow)
+    └─────┬─────┘   └──────┬──────┘
+          └────────────────┼────────────────┘
+                           │
+    ┌──────────┬──────────────┬──────────────┬──────────────┐
+    │          │              │              │              │
+┌───▼───┐ ┌────▼────┐   ┌─────▼─────┐   ┌─────▼─────┐
+│review │ │dashboard│   │  report   │   │notification│  (experience)
+└───────┘ └─────────┘   └───────────┘   └───────────┘
+```
+
+**Rule interpretation**
+
+- Dependencies flow **downstream** from Foundation → Core → Workflow → Experience.
+- Experience **must not** be depended upon by any other layer.
+
+### 5.4 Dependency enforcement guidelines
+
+**Recommended enforcement set**
+
+- **ArchUnit tests** (in `src/test/java`) asserting:
+  - `foundation..` does not depend on `core..`, `workflow..`, `experience..`
+  - `core..` does not depend on `workflow..` or `experience..`
+  - `workflow..` does not depend on `experience..`
+  - `experience..` cannot use `core..repository..` (prefer dedicated query services/read models)
+- **Service interfaces**:
+  - Cross-module calls should go through explicit interfaces in `service/`.
+  - Avoid using another module’s repositories directly.
+
+---
+
+## 6. Database Architecture & Schema Governance (MySQL + Flyway)
+
+### 6.1 Schema ownership boundaries
+
+| Table(s) | Owning layer/module | Other layers’ access |
+|----------|----------------------|----------------------|
+| `users`, `students`, `instructors`, `refresh_tokens`, `password_history` | Foundation | Read-only by others |
+| `courses`, `course_prerequisites`, `enrollments` | Academic Core | Read-only by Workflow/Experience |
+| `assignments`, `assignment_submissions`, `grades`, `grading_categories` | Academic Workflow | Read-only by Experience |
+| `reviews`, `notifications`, `notification_preferences` | Experience | Owned + writable by Experience |
+| Reporting views/tables (e.g., `v_enrollment_stats`) | Experience | Owned by Experience; sources core tables via `SELECT` |
+
+### 6.2 Flyway migration governance
+
+**Principles**
+
+- Flyway is the **only** schema evolution mechanism in production.
+- Migrations are **additive and owned** (a module may not alter another module’s tables).
+- Migrations are ordered to mirror dependency order (Foundation → Core → Workflow → Experience).
+
+**Recommended naming**
+
+```text
+src/main/resources/db/migration/
+  V1__foundation_users.sql
+  V2__foundation_students_instructors.sql
+  V3__core_courses.sql
+  V4__core_enrollments.sql
+  V5__workflow_assignments_submissions.sql
+  V6__workflow_grades.sql
+  V7__experience_reviews.sql
+  V8__experience_notifications.sql
+  V9__experience_reporting_views.sql
+```
+
+### 6.3 Preventing schema drift
+
+- **CI validation**: run Flyway `validate` and apply migrations on clean DB.
+- **Disable Hibernate auto-DDL**: schema is not generated at runtime.
+- **Checksums**: Flyway checksum mismatch blocks deployment.
+- **Ownership review**: migrations touching core tables must be owned by the correct layer.
+
+### 6.4 Indexing & pagination requirements
+
+**Indexing baseline** (aligning to PRD performance targets)
+
+- `users(email)` unique + index
+- `users(role)`, `users(is_active)`
+- `courses(course_code)` unique + index
+- `courses(instructor_id)`, `courses(status)`, `courses(department)`
+- `enrollments(student_id)`, `enrollments(course_id)`, `enrollments(status)`
+- `grades(enrollment_id)`, `grades(assignment_id)`
+- `assignments(course_id)`, `assignments(due_date)`
+
+**Pagination**
+
+- All list endpoints must support `page`, `size`, `sort` (server-enforced max size).
+
+---
+
+## 7. Security Architecture (JWT + RBAC)
+
+### 7.1 JWT access + refresh flow
+
+```text
+  Client (Browser)              SCMS API                    Redis
+        │                            │                         │
+        │  POST /api/auth/login       │                         │
+        │  (email, password)         │                         │
+        │───────────────────────────>│                         │
+        │                            │ Verify credentials      │
+        │                            │ (BCrypt)                 │
+        │                            │ Store refresh (TTL 7d)   │
+        │                            │────────────────────────>│
+        │  access JWT (15m)          │                         │
+        │  + refresh (httpOnly cookie)│                         │
+        │<───────────────────────────│                         │
+        │                            │                         │
+        │  GET /api/courses          │                         │
+        │  Authorization: Bearer     │                         │
+        │───────────────────────────>│ Validate JWT + RBAC     │
+        │  200 OK (paged result)     │                         │
+        │<───────────────────────────│                         │
+        │                            │                         │
+        │  POST /api/auth/refresh    │                         │
+        │  (refresh token)           │                         │
+        │───────────────────────────>│ Validate refresh token  │
+        │                            │────────────────────────>│
+        │  New access JWT            │                         │
+        │  + rotated refresh token   │                         │
+        │<───────────────────────────│                         │
+```
+
+### 7.2 RBAC enforcement strategy
+
+**Layers of enforcement**
+
+1. **Route-level**: protect endpoints by role.
+2. **Method-level**: `@PreAuthorize` on service methods (preferred).
+3. **Resource-level**: ownership checks (e.g., instructor owns course; student owns enrollment).
+
+**Examples**
+
+```java
+@PreAuthorize("hasRole('ADMIN')")
+public void assignRole(long userId, Role role) { ... }
+
+@PreAuthorize("hasRole('INSTRUCTOR') and @courseSecurity.isInstructorOfCourse(authentication, #courseId)")
+public void createAssignment(long courseId, AssignmentRequest req) { ... }
+```
+
+### 7.3 Experience layer read-only enforcement
+
+Experience modules must never mutate core entities.
+
+**Enforcement options**
+
+- **Code**: Experience services that query core use `@Transactional(readOnly = true)`.
+- **Database**: Run Experience reporting queries under a read-only DB user.
+- **API design**: Dashboards/reports endpoints are `GET` only; no “hidden write” side effects.
+
+---
+
+## 8. Scalability & Non-Functional Requirements
+
+Targets (from PRD): **10,000 concurrent users**, **≤ 500ms p95 API latency**, **≥ 99.9% uptime**.
+
+### 8.1 Stateless backend strategy
+
+- No server memory session affinity.
+- JWT access tokens for request authentication.
+- Refresh tokens stored/validated via Redis.
+
+### 8.2 Redis caching strategy
+
+| Cached object | Example | TTL | Notes |
+|--------------|---------|-----|------|
+| Auth/session | refresh token, token blacklist | 7 days / until expiry | Supports rotation + logout |
+| Reference data | course catalog snapshots | 1–10 minutes | Invalidate on publish/update |
+| Aggregations | dashboard summary | 30–120 seconds | Reduces repeated joins |
+
+### 8.3 Reporting isolation
+
+- Use **read replicas** for reporting-heavy queries (dashboards/reports).
+- Prefer **views** owned by Experience for stable, optimized read models.
+- Keep core transactional queries lean and indexed.
+
+### 8.4 Horizontal scaling approach
+
+- Multiple Spring Boot instances behind LB/Ingress.
+- MySQL primary for writes; replicas for reads/reporting.
+- Redis in HA mode/cluster for reliability.
+
+---
+
+## 9. Key Data Flows
+
+### 9.1 Login
+
+1. Client submits credentials to `/api/auth/login`.
+2. Backend validates password (BCrypt).
+3. Backend issues access token (short-lived) and refresh token (stored in Redis).
+4. Client attaches access token to subsequent API calls.
+
+### 9.2 Enrollment
+
+1. Student calls `/api/enrollments` to enroll in a course.
+2. Enrollment service validates:
+   - course is published
+   - capacity and waitlist rules
+   - prerequisites + time conflicts
+3. Enrollment record created with status (`ENROLLED` or `WAITLISTED`).
+
+### 9.3 Assignment submission
+
+1. Student calls `/api/assignments/{id}/submissions`.
+2. Service validates:
+   - student is enrolled (`enrollment_id`)
+   - submission type (text/file/url)
+   - due date and late policy
+3. Submission is stored and linked to enrollment/assignment.
+
+### 9.4 Grade calculation
+
+1. Instructor enters grades via `/api/grades`.
+2. Grade service validates:
+   - instructor owns the course
+   - enrollment exists and is valid
+3. Grade persisted; grade history/audit recorded (per PRD).
+4. Optional: publish event for notifications/dashboard refresh.
+
+### 9.5 Dashboard reporting
+
+1. Client calls `/api/dashboards/me`.
+2. Experience layer loads pre-aggregated read models:
+   - current enrollments, upcoming deadlines, recent grades
+3. Response is cached briefly in Redis for high concurrency.
+
+---
+
+## 10. Frontend Architecture (React)
+
+### 10.1 Project structure
+
+```text
+src/
+  api/                 # HTTP client + endpoint wrappers
+  features/            # Feature modules (auth, users, courses, ...)
+  hooks/               # Cross-feature reusable hooks
+  routes/              # Router + protected routes
+  shared/              # Shared UI components + layout
+  store/               # Redux store + slices (auth, ui)
+  utils/               # Helpers (formatting, role utils)
+```
+
+Each `features/<feature>/` contains:
+
+```text
+components/ pages/ hooks/ api/ types.ts
+```
+
+### 10.2 Redux Toolkit + React Query integration
+
+- **Redux Toolkit**: identity/session state (user, role, tokens), UI shell state.
+- **React Query**: server state (courses, enrollments, assignments, grades, dashboards, reports).
+
+Example pattern:
+
+```ts
+// React Query: server state
+const { data, isLoading } = useQuery({
+  queryKey: ["courses", params],
+  queryFn: () => coursesApi.list(params),
+  staleTime: 30_000,
+});
+```
+
+### 10.3 Role-based rendering & protected routes
+
+**Route protection**
+
+- `ProtectedRoute`: requires authentication
+- `RoleGuard`: requires role(s)
+
+```tsx
+<RoleGuard allowedRoles={["ADMIN", "INSTRUCTOR"]}>
+  <CourseCreatePage />
+</RoleGuard>
+```
+
+### 10.4 Preventing cross-feature circular imports
+
+Rules:
+
+- Features may import only from `shared/`, `api/`, `store/`, `hooks/`, `utils/`.
+- Features must not import from other features directly.
+- Shared components live in `shared/` (avoid “copy/paste UI” across features).
+
+---
+
+## 11. Phased Delivery Guidance
+
+This section defines “no-regret decisions” that must be stable early to prevent refactors later.
+
+- **Phase 1 (Auth → Users)**:
+  - Finalize role model (`ADMIN`, `INSTRUCTOR`, `STUDENT`)
+  - Token strategy (access + refresh) and refresh storage (Redis)
+  - User identity schema and audit approach
+- **Phase 2 (Courses → Enrollment)**:
+  - Course status lifecycle and ownership rules
+  - Enrollment states, waitlist, prerequisite modeling
+  - Pagination/search conventions for catalog endpoints
+- **Phase 3 (Assignments → Grades)**:
+  - Submission types, storage approach, and audit requirements
+  - Grade calculation rules and “final submission approval” workflow
+- **Phase 4 (Experience)**:
+  - Read-only aggregation patterns (views/endpoints)
+  - Caching boundaries for dashboards and reports
+  - Notification delivery + preference model
+
+---
+
+## Appendix A: API Conventions
+
+**Endpoint conventions**
+
+- Base: `/api`
+- Versioning: `/api/v1` (recommended once endpoints stabilize)
+- Pagination:
+  - Request: `?page=0&size=25&sort=title,asc`
+  - Response: `items[] + page metadata` (totalElements, totalPages, pageNumber, pageSize)
+
+**Error model**
+
+Return a consistent error shape:
+
+```json
+{
+  "timestamp": "2026-02-17T10:00:00Z",
+  "status": 403,
+  "error": "FORBIDDEN",
+  "message": "Insufficient permissions",
+  "path": "/api/grades"
+}
+```
+
+---
+
+## Appendix B: Glossary
+
+- **RBAC**: Role-Based Access Control (permissions derived from roles).
+- **Access token**: Short-lived JWT used for API calls.
+- **Refresh token**: Longer-lived token used to obtain new access tokens; stored/validated via Redis.
+- **Schema ownership**: Rule that only a module may modify its own tables via Flyway migrations.
+- **Experience layer**: Read-heavy UX features (dashboards/reports/notifications/reviews) that must not mutate core.
+
+
+"
+...
+5.Core Tables + Architecture Extras- the 15 tables.txt
+"
+
+
+Based on the provided technical documentation and database schema, 
+here is the breakdown of the tables for both implementation options:
+
+### 1. Option A: PRD §7.3.2 Core Tables
+
+There are **8 tables** in Option A. These represent 
+the fundamental academic record-keeping entities required 
+for a basic Minimum Viable Product (MVP).
+
+* `users`
+* `students`
+* `instructors`
+* `courses`
+* `enrollments`
+* `assignments`
+* `grades`
+* `reviews`
+
+### 2. Option B: Core Tables + Architecture Extras
+
+There are **15 tables** in Option B. This includes 
+the 8 core tables plus 7 "Architecture Extras" defined in 
+the System Architecture governance to support 
+production-grade security and advanced workflows.
+
+* `users`
+* `students`
+* `instructors`
+* `courses`
+* `enrollments`
+* `assignments`
+* `grades`
+* `reviews`
+* `refresh_tokens`
+* `password_history`
+* `course_prerequisites`
+* `assignment_submissions`
+* `grading_categories`
+* `notifications`
+* `notification_preferences`
+
+### 3. Architecture Extras (Option B only)
+
+These **7 tables** are present in Option B but are excluded 
+from the basic Option A scope:
+
+* **Security Extras**: `refresh_tokens`, `password_history`
+* **Academic Logic Extras**: `course_prerequisites`, `assignment_submissions`, `grading_categories`
+* **Experience Extras**: `notifications`, `notification_preferences`
+"
+...
