@@ -9,8 +9,12 @@ import com.scms.foundation.auth.dto.RefreshRequest;
 import com.scms.foundation.auth.dto.RegisterRequest;
 import com.scms.foundation.auth.dto.TokenResponse;
 import com.scms.foundation.auth.repository.RefreshTokenRepository;
+import com.scms.foundation.user.domain.Instructor;
+import com.scms.foundation.user.domain.Student;
 import com.scms.foundation.user.domain.User;
 import com.scms.foundation.user.domain.UserRole;
+import com.scms.foundation.user.repository.InstructorRepository;
+import com.scms.foundation.user.repository.StudentRepository;
 import com.scms.foundation.user.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -22,6 +26,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.HexFormat;
@@ -31,6 +36,8 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final RefreshTokenRepository refreshTokenRepository;
+    private final InstructorRepository instructorRepository;
+    private final StudentRepository studentRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
 
@@ -39,11 +46,15 @@ public class AuthService {
     public AuthService(
             UserRepository userRepository,
             RefreshTokenRepository refreshTokenRepository,
+            InstructorRepository instructorRepository,
+            StudentRepository studentRepository,
             PasswordEncoder passwordEncoder,
             JwtUtil jwtUtil,
             @Value("${jwt.refresh-token-validity-days:7}") int refreshTokenValidityDays) {
         this.userRepository = userRepository;
         this.refreshTokenRepository = refreshTokenRepository;
+        this.instructorRepository = instructorRepository;
+        this.studentRepository = studentRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtUtil = jwtUtil;
         this.refreshTokenValidityDays = refreshTokenValidityDays;
@@ -62,6 +73,19 @@ public class AuthService {
         user.setRole(request.getRole());
         user.setIsActive(true);
         user = userRepository.save(user);
+
+        if (request.getRole() == UserRole.INSTRUCTOR) {
+            Instructor instructor = new Instructor();
+            instructor.setUser(user);
+            instructorRepository.save(instructor);
+        } else if (request.getRole() == UserRole.STUDENT) {
+            Student student = new Student();
+            student.setUser(user);
+            student.setStudentNumber("STU-" + user.getId());
+            student.setEnrollmentDate(LocalDate.now());
+            studentRepository.save(student);
+        }
+
         return buildTokenResponse(user);
     }
 

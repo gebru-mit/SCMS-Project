@@ -20,5 +20,11 @@ public interface AssignmentSubmissionRepository extends JpaRepository<Assignment
 
     Page<AssignmentSubmission> findAllByAssignment_Id(Long assignmentId, Pageable pageable);
 
+    Page<AssignmentSubmission> findAllByAssignment_IdAndEnrollment_Student_StudentId(Long assignmentId, Long studentId, Pageable pageable);
+
+    Page<AssignmentSubmission> findAllByEnrollment_Student_StudentId(Long studentId, Pageable pageable);
+
     Page<AssignmentSubmission> findAll(Pageable pageable);
+
+    long countByAssignment_Id(Long assignmentId);
 }
