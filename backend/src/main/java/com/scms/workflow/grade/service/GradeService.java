@@ -90,6 +90,11 @@ public class GradeService {
         grade.setFeedback(request.getFeedback() != null ? request.getFeedback().trim() : null);
         grade.setGradedAt(LocalDateTime.now());
         grade = gradeRepository.save(grade);
+
+        // Mark enrollment as completed once a grade is recorded
+        enrollment.setStatus(EnrollmentStatus.COMPLETED);
+        enrollmentRepository.save(enrollment);
+
         return toGradeResponse(grade);
     }
 

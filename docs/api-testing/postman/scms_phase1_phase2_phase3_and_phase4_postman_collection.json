@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "SCMS Smoke Test (Phase 1+2+3 – Phase 3 focus)",
+    "name": "SCMS Smoke Test (Phase 1–4 – Phase 4 Experience focus)",
     "_postman_id": "scms-full-smoke-test",
-    "description": "Runs Reset → Phase 1 (register + login) → Phase 2 (course + enroll) → Phase 3 (assignments, submissions, grading categories, grades, weighted summary). Main goal: smoke test all Phase 3 Workflow endpoints in order. Every request has a non-empty URL; do not add requests without a URL to avoid 'Empty request URL' when running the collection.",
+    "description": "Runs Reset \u2192 Phase 1\u20133 setup, then smoke tests Phase 4 Experience endpoints (Reviews, Dashboards, Reports, Notifications) in order. Every request has a non-empty URL; do not add requests without a URL to avoid 'Empty request URL' when running the collection.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
 
@@ -13,7 +13,11 @@
     { "key": "courseId", "value": "" },
     { "key": "enrollmentId", "value": "" },
     { "key": "assignmentId", "value": "" },
-    { "key": "gradeId", "value": "" }
+    { "key": "gradeId", "value": "" },
+    { "key": "reviewId", "value": "" },
+    { "key": "notificationId", "value": "" },
+    { "key": "instructorId", "value": "" },
+    { "key": "adminToken", "value": "" }
   ],
 
   "item": [
@@ -175,8 +179,51 @@
     },
 
     {
+      "name": "PHASE 1 - REGISTER ADMIN",
+      "item": [
+        {
+          "name": "Register Admin",
+          "request": {
+            "method": "POST",
+            "header":[{"key":"Content-Type","value":"application/json"}],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"firstName\":\"Admin\",\"lastName\":\"User\",\"email\":\"admin@test.com\",\"password\":\"Password123\",\"role\":\"ADMIN\"}"
+            }
+          }
+        }
+      ]
+    },
+
+    {
       "name": "PHASE 1 - LOGIN USERS",
       "item": [
+
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header":[{"key":"Content-Type","value":"application/json"}],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\":\"admin@test.com\", \"password\":\"Password123\" }"
+            }
+          },
+          "event":[
+            {
+              "listen":"test",
+              "script":{
+                "exec":[
+                  "pm.test('Login admin returns 200', function() { pm.response.to.have.status(200); });",
+                  "var json = pm.response.json();",
+                  "if (json && json.accessToken) { pm.collectionVariables.set('adminToken', json.accessToken); }"
+                ]
+              }
+            }
+          ]
+        },
 
         {
           "name": "Login Instructor",
@@ -197,6 +244,29 @@
                   "pm.test('Login returns 200', function() { pm.response.to.have.status(200); });",
                   "var json = pm.response.json();",
                   "if (json && json.accessToken) { pm.collectionVariables.set('instructorToken', json.accessToken); }"
+                ]
+              }
+            }
+          ]
+        },
+
+        {
+          "name": "Get Instructor Profile (set instructorId)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{instructorToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/users/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Get instructor profile returns 200', function() { pm.response.to.have.status(200); });",
+                  "var json = pm.response.json();",
+                  "if (json && json.id != null) { pm.collectionVariables.set('instructorId', json.id); }"
                 ]
               }
             }
@@ -715,6 +785,464 @@
       ]
     },
 
+    {
+      "name": "PHASE 4 - EXPERIENCE (Reviews, Dashboards, Reports, Notifications)",
+      "item": [
+        {
+          "name": "4.1 - Reviews",
+          "item": [
+            {
+              "name": "Create Review (student)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "url": "{{baseUrl}}/api/reviews",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"courseId\": {{courseId}}, \"rating\": 5, \"comment\": \"Great course!\" }"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Create review returns 201', function() { pm.response.to.have.status(201); });",
+                      "var json = pm.response.json();",
+                      "if (json && json.id != null) { pm.collectionVariables.set('reviewId', json.id); }"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Reviews by Course",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/reviews?courseId={{courseId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Get reviews by course returns 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get My Reviews (student)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/reviews/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Get my reviews returns 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Course Review Summary",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/reviews/course/{{courseId}}/summary"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Get course review summary returns 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update Review (student)",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "url": "{{baseUrl}}/api/reviews/{{reviewId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"rating\": 4, \"comment\": \"Updated review after reflection.\" }"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Update review returns 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Admin List All Reviews",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/reviews/all"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Admin list all reviews returns 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Delete Review",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/reviews/{{reviewId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Delete review returns 204', function() { pm.response.to.have.status(204); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "4.2 - Dashboards",
+          "item": [
+            {
+              "name": "Student Dashboard",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/dashboards/student"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Student dashboard 200', function() { pm.response.to.have.status(200); });",
+                      "var data = pm.response.json();",
+                      "pm.expect(data).to.have.property('currentEnrollments');"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Instructor Dashboard",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{instructorToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/dashboards/instructor"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Instructor dashboard 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Admin Dashboard",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/dashboards/admin"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Admin dashboard 200', function() { pm.response.to.have.status(200); });",
+                      "var data = pm.response.json();",
+                      "pm.expect(data).to.have.property('totalUsers');",
+                      "pm.expect(data).to.have.property('totalCourses');",
+                      "pm.expect(data).to.have.property('totalEnrollments');"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "4.3 - Reports",
+          "item": [
+            {
+              "name": "Enrollment Report (by course)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/reports/enrollments?courseId={{courseId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Enrollment report returns 200', function() { pm.response.to.have.status(200); });",
+                      "var data = pm.response.json();",
+                      "pm.expect(data).to.have.property('rows');"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Performance Report (by course)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/reports/performance?courseId={{courseId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Performance report by course returns 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Performance Report (by assignment)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/reports/performance?assignmentId={{assignmentId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Performance report by assignment returns 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Instructor Report",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/reports/instructor?instructorId={{instructorId}}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Instructor report returns 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "4.4 - Notifications",
+          "item": [
+            {
+              "name": "Seed Test Notification (dev only)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/dev/notifications/seed"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Seed test notification returns 200 or 201', function() { pm.expect([200,201]).to.include(pm.response.code); });",
+                      "var json = pm.response.json();",
+                      "if (json && json.id != null) { pm.collectionVariables.set('notificationId', json.id); }"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "List My Notifications",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/notifications/me"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Notifications list 200', function() { pm.response.to.have.status(200); });",
+                      "var json = pm.response.json();",
+                      "if (!pm.collectionVariables.get('notificationId') && json && json.content && json.content.length > 0) { pm.collectionVariables.set('notificationId', json.content[0].id); }"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "List Unread Notifications",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/notifications/me/unread"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Unread notifications list 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Mark Notification as Read",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/notifications/{{notificationId}}/read"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Mark notification as read returns 204', function() { pm.response.to.have.status(204); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Notification Preferences",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+                ],
+                "url": "{{baseUrl}}/api/notifications/preferences"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Get notification preferences returns 200', function() { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Upsert Notification Preference",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "url": "{{baseUrl}}/api/notifications/preferences",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"channel\": \"IN_APP\", \"notificationType\": \"GRADE_POSTED\", \"enabled\": true }"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Upsert notification preference returns 200', function() { pm.response.to.have.status(200); });",
+                      "var data = pm.response.json();",
+                      "pm.expect(data).to.have.property('channel');",
+                      "pm.expect(data).to.have.property('notificationType');",
+                      "pm.expect(data).to.have.property('enabled');"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "name":"PHASE 2 - CLEANUP",
       "item":[
